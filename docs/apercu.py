@@ -37,7 +37,8 @@ def nombre(v, decimales=0):
 
 def titre(ax, texte, detail):
     ax.set_title(texte, loc="left", fontsize=13, fontweight="semibold", pad=26)
-    ax.text(0, 1.075, detail, transform=ax.transAxes, color=GRIS, fontsize=10, va="top")
+    ax.annotate(detail, (0, 1), xycoords="axes fraction", xytext=(0, 20), textcoords="offset points",
+                color=GRIS, fontsize=10, va="top")
 
 
 def lire(sql):
@@ -61,8 +62,8 @@ def cartes(fig):
                ("Durée moyenne", nombre(duree, 1) + " min")]
     for i, (nom, valeur) in enumerate(valeurs):
         x = 0.05 + i * 0.235
-        fig.text(x, 0.895, nom, color=GRIS, fontsize=11)
-        fig.text(x, 0.852, valeur, fontsize=26, fontweight="semibold")
+        fig.text(x, 0.922, nom, color=GRIS, fontsize=11)
+        fig.text(x, 0.892, valeur, fontsize=26, fontweight="semibold")
 
 
 def par_jour(ax):
@@ -135,8 +136,8 @@ def carte(fig, ax):
                      cmap=RAMPE, norm=LogNorm(1, 300), linewidths=0)
     ax.set_aspect(1 / 0.758, adjustable="datalim")   # 1 / cos(latitude de New York)
     ax.axis("off")
-    for nom, x, y in (("Manhattan", -74.045, 40.79), ("Bronx", -73.835, 40.865),
-                      ("Queens", -73.835, 40.795), ("Brooklyn", -73.875, 40.655)):
+    for nom, x, y in (("Manhattan", -74.009, 40.79), ("Bronx", -73.857, 40.865),
+                      ("Queens", -73.866, 40.795), ("Brooklyn", -73.875, 40.655)):
         ax.text(x, y, nom, color=GRIS, fontsize=10, ha="center")
     barre = fig.colorbar(pts, ax=ax, orientation="horizontal", fraction=0.035, pad=0.02, shrink=0.6, anchor=(0, 1))
     barre.set_ticks([1, 10, 100, 300], labels=["1", "10", "100", "300"])
@@ -163,18 +164,60 @@ def rentabilite(ax):
     titre(ax, "Rentabilité estimée", "Dollars par trajet, selon l'arrondissement de départ")
 
 
-fig = plt.figure(figsize=(16, 11.5), dpi=120, facecolor="white")
-fig.text(0.05, 0.955, "Mobilité urbaine : vélos en libre-service à New York",
+def barres(ax, r, unite=""):
+    noms = [x[0] for x in r]
+    ax.barh(noms, [x[1] for x in r], color=BLEU, height=0.42)
+    for i, x in enumerate(r):
+        ax.text(x[1] + max(v[1] for v in r) * 0.02, i, nombre(x[1], 1) + unite,
+                va="center", fontweight="semibold")
+    ax.invert_yaxis()
+    ax.grid(False)
+    ax.set_xticks([])
+    ax.set_xlim(0, max(x[1] for x in r) * 1.18)
+    ax.spines["bottom"].set_visible(False)
+    ax.spines["left"].set_visible(True)
+
+
+def hors_service(ax):
+    (debut, fin, releves), = lire("""
+        SELECT min(jour), max(jour), sum(n)::int
+        FROM (SELECT jour, heure, max(nb_releves) AS n FROM mart.etat_equipements GROUP BY 1, 2) h""")
+    r = lire("""SELECT arrondissement,
+                       (100 * sum(velos_hs * nb_releves)
+                        / sum((velos_hs + velos_dispo) * nb_releves))::float
+                FROM mart.etat_equipements JOIN dwh.dim_station USING (station_id)
+                WHERE arrondissement <> 'New Jersey' GROUP BY 1 ORDER BY 2 DESC""")
+    barres(ax, r, " %")
+    periode = f"le {debut:%d/%m/%Y}" if debut == fin else f"du {debut:%d/%m/%Y} au {fin:%d/%m/%Y}"
+    titre(ax, "Usure : vélos hors service",
+          f"Part des vélos en station, {nombre(releves)} relevés {periode}")
+
+
+def intensite(ax):
+    r = lire("""
+        WITH s AS (SELECT station_id, sum(minutes) AS minutes FROM mart.station_jour GROUP BY 1)
+        SELECT arrondissement, sum(minutes) / sum(capacite)
+                               / (SELECT count(DISTINCT jour) FROM mart.usage_horaire)
+        FROM s JOIN dwh.dim_station USING (station_id)
+        WHERE arrondissement <> 'New Jersey' AND capacite > 0 GROUP BY 1 ORDER BY 2 DESC""")
+    barres(ax, r)
+    titre(ax, "Usure : intensité d'utilisation", "Minutes de trajet par borne et par jour, nov. 2024 à janv. 2025")
+
+
+fig = plt.figure(figsize=(16, 16), dpi=120, facecolor="white")
+fig.text(0.05, 0.968, "Mobilité urbaine : vélos en libre-service à New York",
          fontsize=21, fontweight="semibold")
-fig.text(0.05, 0.932, "Citi Bike, novembre 2024 à janvier 2025", color=GRIS, fontsize=12)
+fig.text(0.05, 0.951, "Citi Bike, novembre 2024 à janvier 2025", color=GRIS, fontsize=12)
 cartes(fig)
-grille = fig.add_gridspec(2, 6, left=0.05, right=0.97, top=0.765, bottom=0.075,
+grille = fig.add_gridspec(3, 6, left=0.05, right=0.97, top=0.825, bottom=0.05,
                           hspace=0.42, wspace=0.75)
 par_jour(fig.add_subplot(grille[0, :4]))
 par_heure(fig.add_subplot(grille[0, 4:]))
-carte(fig, fig.add_axes([0.05, 0.075, 0.25, 0.286]))
+carte(fig, fig.add_subplot(grille[1:, :2]))
 meteo(fig.add_subplot(grille[1, 2:4]))
 rentabilite(fig.add_subplot(grille[1, 4:]))
-fig.text(0.05, 0.022, "Sources : Citi Bike System Data, Open-Meteo. Recettes et coûts estimés à partir des "
-         "tarifs publics et des comptes 2024 publiés par NYC DOT.", color=GRIS, fontsize=9.5)
+hors_service(fig.add_subplot(grille[2, 2:4]))
+intensite(fig.add_subplot(grille[2, 4:]))
+fig.text(0.05, 0.018, "Sources : Citi Bike System Data, flux GBFS Citi Bike, Open-Meteo. Recettes et coûts estimés "
+         "à partir des tarifs publics et des comptes 2024 publiés par NYC DOT.", color=GRIS, fontsize=9.5)
 fig.savefig(RACINE / "docs" / "apercu.png", metadata={"Software": None})

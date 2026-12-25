@@ -3,7 +3,7 @@
 Pipeline de données sur les vélos en libre-service de New York (Citi Bike) :
 collecte, traitement Spark, entrepôt PostgreSQL et restitution Power BI / Excel.
 
-![Usage, météo, carte des stations et rentabilité](docs/apercu.png)
+![Usage, météo, carte des stations, rentabilité et usure](docs/apercu.png)
 
 *Aperçu dessiné en Python à partir des marts PostgreSQL ([docs/apercu.py](docs/apercu.py)).
 Le modèle et les mesures Power BI sont dans [powerbi/](powerbi/).*
@@ -98,4 +98,5 @@ Le chargement s'arrête si le nombre de trajets s'écarte de plus de 5 % du chif
   ensuite calés sur les comptes 2024 de NYC DOT, à partir des seuls trajets 2024 chargés.
 - **Usure.** Les trajets ne contiennent pas d'identifiant de vélo. L'usure se lit au niveau de
   la station, avec les vélos et bornes hors service et les minutes d'utilisation.
+  Les taux hors service datent des relevés du collecteur, pas de la période des trajets.
 - **Distance** à vol d'oiseau, donc inférieure à la distance parcourue.
