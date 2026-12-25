@@ -3,12 +3,23 @@
 Pipeline de données sur les vélos en libre-service de New York (Citi Bike) :
 collecte, traitement Spark, entrepôt PostgreSQL et restitution Power BI / Excel.
 
+![Usage, météo, carte des stations et rentabilité](docs/apercu.png)
+
+*Aperçu dessiné en Python à partir des marts PostgreSQL ([docs/apercu.py](docs/apercu.py)).
+Le modèle et les mesures Power BI sont dans [powerbi/](powerbi/).*
+
+## Architecture
+
 ```
 Citi Bike S3 (trajets mensuels) ──┐
 Open-Meteo (météo horaire) ───────┼─> Airflow ─> Spark ─> Parquet ─> PostgreSQL ─> Power BI
 NYC Open Data (quartiers) ────────┤                                             └> Excel VBA
 GBFS (état des stations, 1 min) ──┘
 ```
+
+Trois mois chargés par le DAG `citibike_mensuel` :
+
+![DAG citibike_mensuel dans Airflow](docs/airflow.png)
 
 ## Sources
 
