@@ -1,0 +1,98 @@
+// ---------- Usage de la flotte ----------
+
+Trajets = SUM ( Usage[trajets] )
+
+Durée moyenne (min) = DIVIDE ( SUM ( Usage[minutes] ), [Trajets] )
+
+Distance moyenne (km) = DIVIDE ( SUM ( Usage[km] ), [Trajets] )
+
+Trajets par jour = DIVIDE ( [Trajets], DISTINCTCOUNT ( Usage[jour] ) )
+
+Part électrique =
+DIVIDE ( CALCULATE ( [Trajets], Usage[type_velo] = "electrique" ), [Trajets] )
+
+Part abonnés =
+DIVIDE ( CALCULATE ( [Trajets], Usage[type_usager] = "member" ), [Trajets] )
+
+Trajets mois précédent =
+CALCULATE ( [Trajets], DATEADD ( 'Date'[jour], -1, MONTH ) )
+
+Évolution mensuelle =
+DIVIDE ( [Trajets] - [Trajets mois précédent], [Trajets mois précédent] )
+
+Trajets moyenne 7 j =
+AVERAGEX (
+    DATESINPERIOD ( 'Date'[jour], MAX ( 'Date'[jour] ), -7, DAY ),
+    [Trajets]
+)
+
+// ---------- Météo ----------
+// On raisonne en trajets par heure : il y a bien plus d'heures sèches que d'heures de pluie.
+
+Trajets par heure = DIVIDE ( [Trajets], DISTINCTCOUNT ( Usage[heure] ) )
+
+Trajets par heure (sec) =
+CALCULATE ( [Trajets par heure], REMOVEFILTERS ( Meteo[temps] ), Meteo[temps] = "Sec" )
+
+// Compare chaque heure de la journée avec elle-même, pour ne pas confondre
+// l'effet de la pluie et celui de la nuit.
+Impact météo =
+VAR Heures =
+    ADDCOLUMNS (
+        VALUES ( Usage[heure_du_jour] ),
+        "@obs", [Trajets par heure],
+        "@sec", [Trajets par heure (sec)]
+    )
+VAR Valides = FILTER ( Heures, NOT ISBLANK ( [@obs] ) && NOT ISBLANK ( [@sec] ) )
+RETURN
+    DIVIDE ( SUMX ( Valides, [@obs] ), SUMX ( Valides, [@sec] ) ) - 1
+
+// ---------- Usure des équipements ----------
+
+Relevés = SUM ( Equipements[nb_releves] )
+
+Vélos hors service =
+DIVIDE ( SUMX ( Equipements, Equipements[velos_hs] * Equipements[nb_releves] ), [Relevés] )
+
+Taux vélos hors service =
+DIVIDE (
+    SUMX ( Equipements, Equipements[velos_hs] * Equipements[nb_releves] ),
+    SUMX ( Equipements, ( Equipements[velos_hs] + Equipements[velos_dispo] ) * Equipements[nb_releves] )
+)
+
+Taux bornes hors service =
+DIVIDE (
+    SUMX ( Equipements, Equipements[bornes_hs] * Equipements[nb_releves] ),
+    SUMX (
+        Equipements,
+        ( Equipements[bornes_hs] + Equipements[bornes_libres]
+            + Equipements[velos_hs] + Equipements[velos_dispo] ) * Equipements[nb_releves]
+    )
+)
+
+Temps station vide = DIVIDE ( SUM ( Equipements[releves_vide] ), [Relevés] )
+
+Temps station pleine = DIVIDE ( SUM ( Equipements[releves_pleine] ), [Relevés] )
+
+Minutes par borne =
+DIVIDE ( SUM ( StationJour[minutes] ), SUM ( Station[capacite] ) )
+
+// ---------- Rentabilité (estimation, voir README) ----------
+
+Recette =
+SUM ( StationJour[recette_usage] ) + SUM ( StationJour[recette_abonnement] )
+
+Coût usure = SUM ( StationJour[cout_usure] )
+
+Coût total = [Coût usure] + SUM ( StationJour[cout_exploitation] )
+
+Marge = [Recette] - [Coût total]
+
+Taux de marge = DIVIDE ( [Marge], [Recette] )
+
+Marge par trajet = DIVIDE ( [Marge], SUM ( StationJour[departs] ) )
+
+Départs = SUM ( StationJour[departs] )
+
+Stations déficitaires =
+COUNTROWS ( FILTER ( VALUES ( Station[station_id] ), [Départs] > 0 && [Marge] < 0 ) )
