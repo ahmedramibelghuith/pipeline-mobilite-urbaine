@@ -107,3 +107,9 @@ Le chargement s'arrête si le nombre de trajets s'écarte de plus de 5 % du chif
   la station, avec les vélos et bornes hors service et les minutes d'utilisation.
   Les taux hors service datent des relevés du collecteur, pas de la période des trajets.
 - **Distance** à vol d'oiseau, donc inférieure à la distance parcourue.
+
+## Prochaine étape
+
+Laisser tourner le collecteur plusieurs semaines, puis revoir la page Usure et le
+[guide des indicateurs](docs/kpis.md). Les taux hors service reposent pour l'instant sur
+99 relevés du 25 décembre 2026.
