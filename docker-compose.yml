@@ -28,6 +28,7 @@ x-airflow: &airflow
 services:
   postgres:
     image: postgres:16-alpine
+    restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
@@ -79,6 +80,10 @@ services:
   collecteur:
     <<: *airflow
     command: python -m mobilite.collecteur_gbfs
+    environment:
+      <<: *airflow-env
+      # le relevé ne dépend pas de la base : ne pas l'attendre au démarrage
+      CONNECTION_CHECK_MAX_COUNT: "0"
     restart: unless-stopped
 
 volumes:

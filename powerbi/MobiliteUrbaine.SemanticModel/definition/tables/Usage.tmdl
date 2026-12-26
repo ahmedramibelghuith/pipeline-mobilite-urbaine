@@ -1,0 +1,71 @@
+table Usage
+	lineageTag: c3fa0389-4d7f-5c67-bc38-2e5c428ccedb
+
+	column heure
+		dataType: dateTime
+		formatString: dd/mm/yyyy hh:nn
+		lineageTag: 39e3a4ae-1a91-51f3-ab88-4719240e66de
+		summarizeBy: none
+		sourceColumn: heure
+
+	column jour
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 4334e769-2382-5d32-ac5f-1cf43148a906
+		summarizeBy: none
+		sourceColumn: jour
+
+	column heure_du_jour
+		dataType: int64
+		lineageTag: 2eefc903-f6ac-56c1-943b-6d971fbfd80b
+		summarizeBy: none
+		sourceColumn: heure_du_jour
+
+	column type_velo
+		dataType: string
+		lineageTag: a23ea439-f9e9-5ad2-b608-7b9f64125774
+		summarizeBy: none
+		sourceColumn: type_velo
+
+	column type_usager
+		dataType: string
+		lineageTag: 757aa17d-dee9-5aea-9ba7-5912d9336c9d
+		summarizeBy: none
+		sourceColumn: type_usager
+
+	column trajets
+		dataType: int64
+		lineageTag: 4bfe2386-f583-57af-a447-4ab36965ceae
+		summarizeBy: none
+		sourceColumn: trajets
+
+	column minutes
+		dataType: double
+		formatString: #,0.00
+		lineageTag: cc169edd-8084-5c2f-816c-f3827a0e04d2
+		summarizeBy: none
+		sourceColumn: minutes
+
+	column km
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 47cfc899-1c40-5ddf-82b7-0c772c6767aa
+		summarizeBy: none
+		sourceColumn: km
+
+	column recette_usage
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f5b4a241-d2a0-55c5-8855-eaab9d06b90a
+		summarizeBy: none
+		sourceColumn: recette_usage
+
+	partition Usage = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Serveur, Base),
+				    Lignes = Source{[Schema = "mart", Item = "usage_horaire"]}[Data],
+				    Types = Table.TransformColumnTypes(Lignes, {{"heure", type datetime}, {"jour", type date}, {"heure_du_jour", Int64.Type}, {"type_velo", type text}, {"type_usager", type text}, {"trajets", Int64.Type}, {"minutes", type number}, {"km", type number}, {"recette_usage", type number}})
+				in
+				    Types

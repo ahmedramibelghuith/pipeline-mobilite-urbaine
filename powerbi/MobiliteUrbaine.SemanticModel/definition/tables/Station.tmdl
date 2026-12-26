@@ -1,0 +1,66 @@
+table Station
+	lineageTag: 0dbeb3d5-e55e-5f8a-a82b-5e76ee4b626b
+
+	column station_id
+		dataType: string
+		isKey
+		lineageTag: c0e2594d-626c-5574-aa1a-8fee14516b12
+		summarizeBy: none
+		sourceColumn: station_id
+
+	column gbfs_id
+		dataType: string
+		isHidden
+		lineageTag: 6aa64fcb-9d4f-5883-9dfb-308c0a9a8685
+		summarizeBy: none
+		sourceColumn: gbfs_id
+
+	column nom
+		dataType: string
+		lineageTag: d842d311-9f7c-58b7-8a3d-37ba430ec819
+		summarizeBy: none
+		sourceColumn: nom
+
+	column lat
+		dataType: double
+		formatString: #,0.00
+		dataCategory: Latitude
+		lineageTag: 57dc1bc6-9732-5419-ace9-046d22fe64b0
+		summarizeBy: none
+		sourceColumn: lat
+
+	column lng
+		dataType: double
+		formatString: #,0.00
+		dataCategory: Longitude
+		lineageTag: 639352fc-0cec-5422-b68a-e2efd40b1b7f
+		summarizeBy: none
+		sourceColumn: lng
+
+	column capacite
+		dataType: int64
+		lineageTag: 172f5934-e595-524d-903f-7783dbc144a4
+		summarizeBy: none
+		sourceColumn: capacite
+
+	column arrondissement
+		dataType: string
+		lineageTag: 81481404-4194-5f82-8675-39516987d324
+		summarizeBy: none
+		sourceColumn: arrondissement
+
+	column quartier
+		dataType: string
+		lineageTag: 4eebc1f5-0de1-5f27-a094-97ead753405f
+		summarizeBy: none
+		sourceColumn: quartier
+
+	partition Station = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Serveur, Base),
+				    Lignes = Source{[Schema = "dwh", Item = "dim_station"]}[Data],
+				    Types = Table.TransformColumnTypes(Lignes, {{"station_id", type text}, {"gbfs_id", type text}, {"nom", type text}, {"lat", type number}, {"lng", type number}, {"capacite", Int64.Type}, {"arrondissement", type text}, {"quartier", type text}})
+				in
+				    Types

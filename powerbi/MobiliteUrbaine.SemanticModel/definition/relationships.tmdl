@@ -1,0 +1,32 @@
+relationship 879dfa05-1e86-5fc2-b891-00f7433ae65f
+	fromColumn: Usage.jour
+	toColumn: Date.jour
+
+relationship 8ae13312-2926-56f7-bd29-3efa0834abb5
+	fromColumn: StationJour.jour
+	toColumn: Date.jour
+
+relationship f94c50f8-f488-54fc-bd09-c379a9c58948
+	fromColumn: Equipements.jour
+	toColumn: Date.jour
+
+relationship a95c01de-50df-5039-8853-1959ded88733
+	fromColumn: Usage.heure
+	toColumn: Meteo.heure
+
+relationship 32212591-9f7e-5d64-b82f-91c9c500f7f8
+	fromColumn: StationJour.station_id
+	toColumn: Station.station_id
+
+relationship f8be713d-fd64-5012-9a1d-15dc58db003f
+	fromColumn: Equipements.station_id
+	toColumn: Station.station_id
+
+relationship 058d6330-1a95-5881-9c8e-82df80515dda
+	fromColumn: Usage.type_velo
+	toColumn: TypeVelo.type_velo
+
+relationship db3e309a-325c-5971-a9f2-2afeb30a2078
+	fromColumn: StationJour.type_velo
+	toColumn: TypeVelo.type_velo
+

@@ -1,0 +1,232 @@
+table Mesures
+	lineageTag: 73bf556a-a412-5976-8c93-b85e374bfc4c
+
+	measure 'Trajets' = SUM ( Usage[trajets] )
+		formatString: #,0
+		displayFolder: Usage de la flotte
+		lineageTag: ef995496-448e-529d-9110-6621c3f45f27
+
+	measure 'Trajets par jour' = DIVIDE ( [Trajets], DISTINCTCOUNT ( Usage[jour] ) )
+		formatString: #,0
+		displayFolder: Usage de la flotte
+		lineageTag: 291f9c8a-bb8a-5b8b-8302-f851e60bd487
+
+	measure 'Trajets par heure' = DIVIDE ( [Trajets], DISTINCTCOUNT ( Usage[heure] ) )
+		formatString: #,0
+		displayFolder: Usage de la flotte
+		lineageTag: d147e2b4-5ad8-53e1-94e0-ea9533939098
+
+	measure 'Milliers de trajets par heure' = [Trajets par heure]
+		formatString: 0,.0
+		displayFolder: Usage de la flotte
+		lineageTag: c143bc97-649c-5fe0-b7bf-ad3767df4443
+
+	measure 'Trajets moyenne 7 j' =
+			VAR Fenetre = DATESINPERIOD ( 'Date'[jour], MAX ( 'Date'[jour] ), -7, DAY )
+			VAR Jours = CALCULATE ( DISTINCTCOUNT ( Usage[jour] ), Fenetre )
+			RETURN
+			    IF ( NOT ISBLANK ( [Trajets] ) && Jours = 7, AVERAGEX ( Fenetre, [Trajets] ) )
+		formatString: #,0
+		displayFolder: Usage de la flotte
+		lineageTag: 18c9cf83-f20d-5487-b726-222358cc52d1
+
+	measure 'Part électrique' = DIVIDE ( CALCULATE ( [Trajets], KEEPFILTERS ( TypeVelo[type_velo] = "electrique" ) ), [Trajets] )
+		formatString: 0.0 %
+		displayFolder: Usage de la flotte
+		lineageTag: 24d54e47-3c34-5eb6-a17c-353caec2983d
+
+	measure 'Part abonnés' = DIVIDE ( CALCULATE ( [Trajets], Usage[type_usager] = "member" ), [Trajets] )
+		formatString: 0.0 %
+		displayFolder: Usage de la flotte
+		lineageTag: a4006509-b1f9-5cac-befb-899856a40152
+
+	measure 'Durée moyenne' = DIVIDE ( SUM ( Usage[minutes] ), [Trajets] )
+		formatString: #,0.0 "min"
+		displayFolder: Usage de la flotte
+		lineageTag: 9db5b59a-4c8f-58a3-bf44-97ab5bde15fc
+
+	measure 'Distance moyenne' = DIVIDE ( SUM ( Usage[km] ), [Trajets] )
+		formatString: #,0.0 "km"
+		displayFolder: Usage de la flotte
+		lineageTag: 71642727-d259-596f-b2c0-0082dc97c6e0
+
+	measure 'Départs' = SUM ( StationJour[departs] )
+		formatString: #,0
+		displayFolder: Usage de la flotte
+		lineageTag: 5664945e-e854-5059-bc7e-1ec284651f55
+
+	measure 'Longitude' = IF ( [Départs] > 0, AVERAGE ( Station[lng] ) )
+		formatString: 0.0000
+		displayFolder: Usage de la flotte
+		lineageTag: b13643f7-bc12-56ec-8a83-0d7b6ac94309
+
+	measure 'Latitude' = IF ( [Départs] > 0, AVERAGE ( Station[lat] ) )
+		formatString: 0.0000
+		displayFolder: Usage de la flotte
+		lineageTag: 02ced1ea-d3f1-5a08-a032-4f7c9611ef85
+
+	measure 'Départs par jour' = DIVIDE ( [Départs], CALCULATE ( DISTINCTCOUNT ( StationJour[jour] ), ALL ( Station ) ) )
+		formatString: #,0.0
+		displayFolder: Usage de la flotte
+		lineageTag: edef0777-1ce8-5af1-aca6-147b698bd589
+
+	measure 'Trajets par heure (sec)' = CALCULATE ( [Trajets par heure], REMOVEFILTERS ( Meteo ), Meteo[temps] = "Sec" )
+		formatString: #,0
+		displayFolder: Météo
+		lineageTag: d165c9cb-497a-5795-8f6b-7fd3ac35d3f2
+
+	measure 'Impact météo' =
+			// chaque heure est comparée aux heures sèches du même mois,
+			// à la même heure et au même type de jour
+			VAR Groupes =
+			    ADDCOLUMNS (
+			        SUMMARIZE ( Usage, 'Date'[annee_mois], 'Date'[est_weekend], Usage[heure_du_jour] ),
+			        "@trajets", [Trajets],
+			        "@heures", CALCULATE ( DISTINCTCOUNT ( Usage[heure] ) ),
+			        "@sec", [Trajets par heure (sec)]
+			    )
+			VAR Comparables = FILTER ( Groupes, NOT ISBLANK ( [@sec] ) )
+			RETURN
+			    DIVIDE ( SUMX ( Comparables, [@trajets] ), SUMX ( Comparables, [@heures] * [@sec] ) ) - 1
+		formatString: +0 %;-0 %;0 %
+		displayFolder: Météo
+		lineageTag: 01b593fb-7430-54b9-9328-54272c7ef473
+
+	measure 'Impact pluie' = CALCULATE ( [Impact météo], Meteo[temps] IN { "Pluie faible", "Pluie forte" } )
+		formatString: +0 %;-0 %;0 %
+		displayFolder: Météo
+		lineageTag: b5f84f34-cfcf-50b8-ba07-c556ef2a52c7
+
+	measure 'Impact neige' = CALCULATE ( [Impact météo], Meteo[temps] = "Neige" )
+		formatString: +0 %;-0 %;0 %
+		displayFolder: Météo
+		lineageTag: 3d08ac83-1349-5c61-b1ad-8d27f3b4c720
+
+	measure 'Heures observées' = DISTINCTCOUNT ( Usage[heure] )
+		formatString: #,0
+		displayFolder: Météo
+		lineageTag: 52bb726c-35df-51ea-abe9-f8faaf4dac5e
+
+	measure 'Heures de neige' = CALCULATE ( [Heures observées], Meteo[temps] = "Neige" )
+		formatString: #,0
+		displayFolder: Météo
+		lineageTag: ff874ed9-646c-55b4-a192-eb7f46db9f12
+
+	measure 'Température moyenne' = AVERAGEX ( VALUES ( Usage[heure] ), CALCULATE ( AVERAGE ( Meteo[temperature_c] ), CROSSFILTER ( Usage[heure], Meteo[heure], BOTH ) ) )
+		formatString: 0.0 "°C"
+		displayFolder: Météo
+		lineageTag: e41e04b8-ec03-56f3-b701-43a2c86c0c8b
+
+	measure 'Relevés' = SUMX ( VALUES ( Equipements[heure] ), CALCULATE ( MAX ( Equipements[nb_releves] ) ) )
+		formatString: #,0
+		displayFolder: Usure des équipements
+		lineageTag: 45d2371f-6e93-551e-af63-0a258ad635de
+
+	measure 'Période des relevés' =
+			VAR Debut = MIN ( Equipements[jour] )
+			VAR Fin = MAX ( Equipements[jour] )
+			RETURN
+			    IF ( Debut = Fin, FORMAT ( Debut, "dd/MM/yyyy" ), FORMAT ( Debut, "dd/MM/yyyy" ) & " - " & FORMAT ( Fin, "dd/MM/yyyy" ) )
+		displayFolder: Usure des équipements
+		lineageTag: c3178e3b-bf86-583d-9cc6-4f28bf7aa167
+
+	measure 'Taux vélos hors service' =
+			DIVIDE (
+			    SUMX ( Equipements, Equipements[velos_hs] * Equipements[nb_releves] ),
+			    SUMX ( Equipements, ( Equipements[velos_hs] + Equipements[velos_dispo] ) * Equipements[nb_releves] )
+			)
+		formatString: 0.0 %
+		displayFolder: Usure des équipements
+		lineageTag: 7df50fd2-b8ff-5f4d-8d88-92ea40eba268
+
+	measure 'Taux bornes hors service' =
+			DIVIDE (
+			    SUMX ( Equipements, Equipements[bornes_hs] * Equipements[nb_releves] ),
+			    SUMX (
+			        Equipements,
+			        ( Equipements[bornes_hs] + Equipements[bornes_libres] + Equipements[velos_hs] + Equipements[velos_dispo] )
+			            * Equipements[nb_releves]
+			    )
+			)
+		formatString: 0.0 %
+		displayFolder: Usure des équipements
+		lineageTag: 792db1ab-d692-58f6-be58-5c6cf62204be
+
+	measure 'Temps station vide' = DIVIDE ( SUM ( Equipements[releves_vide] ), SUM ( Equipements[nb_releves] ) )
+		formatString: 0.0 %
+		displayFolder: Usure des équipements
+		lineageTag: 7d932193-863d-53a3-8510-a10d9e3c24a5
+
+	measure 'Minutes par borne et par jour' =
+			VAR Stations =
+			    FILTER (
+			        ADDCOLUMNS (
+			            VALUES ( Station[station_id] ),
+			            "@minutes", CALCULATE ( SUM ( StationJour[minutes] ) ),
+			            "@bornes", CALCULATE ( SUM ( Station[capacite] ) )
+			        ),
+			        [@minutes] > 0 && [@bornes] > 0
+			    )
+			VAR Jours = CALCULATE ( DISTINCTCOUNT ( StationJour[jour] ), ALL ( Station ) )
+			RETURN
+			    DIVIDE ( SUMX ( Stations, [@minutes] ), SUMX ( Stations, [@bornes] ) * Jours )
+		formatString: #,0.0
+		displayFolder: Usure des équipements
+		lineageTag: 63a041c7-2c08-5b67-b89a-68fc3d298f0f
+
+	measure 'Recette' = SUM ( StationJour[recette_usage] ) + SUM ( StationJour[recette_abonnement] )
+		formatString: #,0,,.0 "M$"
+		displayFolder: Rentabilité
+		lineageTag: 13082e60-b3c1-57fd-8651-26aba6f5c6bb
+
+	measure 'Coût total' = SUM ( StationJour[cout_usure] ) + SUM ( StationJour[cout_exploitation] )
+		formatString: #,0,,.0 "M$"
+		displayFolder: Rentabilité
+		lineageTag: ff516c67-65db-58b1-a45d-62e94d2ea5c4
+
+	measure 'Marge' = [Recette] - [Coût total]
+		formatString: #,0 $
+		displayFolder: Rentabilité
+		lineageTag: 29f155ee-e0a3-5a32-aae0-3df28d04f84f
+
+	measure 'Taux de marge' = DIVIDE ( [Marge], [Recette] )
+		formatString: 0.0 %
+		displayFolder: Rentabilité
+		lineageTag: c832bcf1-5c52-52af-9e93-066d2a09fa80
+
+	measure 'Recette par trajet' = DIVIDE ( [Recette], [Départs] )
+		formatString: #,0.00 $
+		displayFolder: Rentabilité
+		lineageTag: 38ff337e-55aa-5506-913e-3567f93a53d9
+
+	measure 'Coût par trajet' = DIVIDE ( [Coût total], [Départs] )
+		formatString: #,0.00 $
+		displayFolder: Rentabilité
+		lineageTag: dc4f2d4d-7864-582f-8fcc-9a44786df969
+
+	measure 'Marge par trajet' = DIVIDE ( [Marge], [Départs] )
+		formatString: #,0.00 $
+		displayFolder: Rentabilité
+		lineageTag: d9247eb4-44df-52ab-80d4-945b9967c5aa
+
+	measure 'Stations déficitaires' = COUNTROWS ( FILTER ( VALUES ( Station[station_id] ), [Départs] > 0 && [Marge] < 0 ) )
+		formatString: #,0
+		displayFolder: Rentabilité
+		lineageTag: ff529ddb-8edc-53e3-aa7c-5c4b7c2d6319
+
+	measure 'Part stations déficitaires' = DIVIDE ( [Stations déficitaires], COUNTROWS ( FILTER ( VALUES ( Station[station_id] ), [Départs] > 0 ) ) )
+		formatString: 0 %
+		displayFolder: Rentabilité
+		lineageTag: d6a14c12-5417-50e9-9c5b-8542feb5daa9
+
+	column vide
+		dataType: string
+		isHidden
+		lineageTag: f1a9ce1c-3e0b-5dbb-b66e-1e4da1fb9175
+		summarizeBy: none
+		sourceColumn: vide
+
+	partition Mesures = m
+		mode: import
+		source =
+				#table(type table [vide = text], {})

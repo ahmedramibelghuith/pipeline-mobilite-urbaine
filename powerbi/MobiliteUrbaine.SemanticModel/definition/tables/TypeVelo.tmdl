@@ -1,0 +1,23 @@
+table TypeVelo
+	lineageTag: a5a2c644-e8bc-5204-b3c5-f77f70aac5ad
+
+	column type_velo
+		dataType: string
+		isKey
+		lineageTag: af06b263-2ad8-57a8-adcb-140b0390be61
+		summarizeBy: none
+		sourceColumn: type_velo
+
+	column libelle
+		dataType: string
+		lineageTag: 5bf9df03-0e7e-57f8-9a25-47b031eef98f
+		summarizeBy: none
+		sourceColumn: libelle
+
+	partition TypeVelo = m
+		mode: import
+		source =
+				#table(
+				    type table [type_velo = text, libelle = text],
+				    {{"electrique", "Électrique"}, {"classique", "Classique"}}
+				)

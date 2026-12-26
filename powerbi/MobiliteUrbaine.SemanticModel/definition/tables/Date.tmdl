@@ -1,0 +1,65 @@
+table Date
+	lineageTag: ce0f9b29-0db6-50d5-bab3-89038e3ebe90
+	dataCategory: Time
+
+	column jour
+		dataType: dateTime
+		isKey
+		formatString: dd/mm/yyyy
+		lineageTag: 494f713e-9429-50cb-8ce9-52a3988f4835
+		summarizeBy: none
+		sourceColumn: jour
+
+	column annee
+		dataType: int64
+		lineageTag: 19c994af-8f36-537b-a497-c02981f18793
+		summarizeBy: none
+		sourceColumn: annee
+
+	column mois
+		dataType: int64
+		lineageTag: dd1132ff-e783-5c21-a080-6e5fc6b89cae
+		summarizeBy: none
+		sourceColumn: mois
+
+	column nom_mois
+		dataType: string
+		lineageTag: f4b63704-21ac-5ebb-9683-b238e32d3453
+		summarizeBy: none
+		sourceColumn: nom_mois
+		sortByColumn: mois
+
+	column annee_mois
+		dataType: int64
+		lineageTag: 75dcfc5b-83ac-5e9a-8671-8b481727c7a9
+		summarizeBy: none
+		sourceColumn: annee_mois
+
+	column jour_semaine
+		dataType: int64
+		lineageTag: 678bce00-33e7-5427-a7da-74d1c6cb7fc8
+		summarizeBy: none
+		sourceColumn: jour_semaine
+
+	column nom_jour
+		dataType: string
+		lineageTag: c4312fca-21f9-5812-8927-61e67d6cf0e6
+		summarizeBy: none
+		sourceColumn: nom_jour
+		sortByColumn: jour_semaine
+
+	column est_weekend
+		dataType: boolean
+		lineageTag: 34e1e0f9-0f30-582e-9fc1-2715f091808e
+		summarizeBy: none
+		sourceColumn: est_weekend
+
+	partition Date = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Serveur, Base),
+				    Lignes = Source{[Schema = "dwh", Item = "dim_date"]}[Data],
+				    Types = Table.TransformColumnTypes(Lignes, {{"jour", type date}, {"annee", Int64.Type}, {"mois", Int64.Type}, {"nom_mois", type text}, {"annee_mois", Int64.Type}, {"jour_semaine", Int64.Type}, {"nom_jour", type text}, {"est_weekend", type logical}})
+				in
+				    Types

@@ -6,3 +6,5 @@ __pycache__/
 *.pyc
 *.pbix
 ~$*.xls*
+**/.pbi/localSettings.json
+**/.pbi/cache.abf

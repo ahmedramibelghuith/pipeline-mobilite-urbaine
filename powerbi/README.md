@@ -1,25 +1,26 @@
 # Dashboard Power BI
 
-1. Power BI Desktop > Obtenir les données > Requête vide, une requête par bloc de `requetes.pq`.
-2. Créer les relations (un à plusieurs, filtre simple) :
+Ouvrir `MobiliteUrbaine.pbip` avec Power BI Desktop, puis cliquer sur **Actualiser**.
+Les conteneurs Docker doivent tourner. À la première connexion, choisir l'onglet
+**Base de données** et saisir l'utilisateur et le mot de passe PostgreSQL du fichier `.env`.
+Si Power BI signale que la connexion n'est pas chiffrée, accepter : la base est locale.
 
-| Côté 1 | Côté plusieurs |
-|---|---|
-| `Date[jour]` | `Usage[jour]`, `StationJour[jour]`, `Equipements[jour]` |
-| `Meteo[heure]` | `Usage[heure]` |
-| `Station[station_id]` | `StationJour[station_id]`, `Equipements[station_id]` |
-
-3. Marquer `Date` comme table de dates (colonne `jour`). Trier `nom_jour` par `jour_semaine`
-   et `nom_mois` par `mois`.
-4. Coller les mesures de `mesures.dax`.
+Le serveur et la base se changent dans Transformer les données > Gérer les paramètres
+(`Serveur`, `Base`).
 
 ## Pages
 
-| Page | Visuels |
+| Page | Contenu |
 |---|---|
-| Usage de la flotte | cartes `Trajets`, `Trajets par jour`, `Part électrique` ; courbe `Trajets` et `Trajets moyenne 7 j` par jour ; matrice jour x heure ; carte des stations |
-| Impact météo | barres `Impact météo` par `Meteo[temps]` ; colonnes `Trajets par heure` par `tranche_temperature`, segment sur `type_velo` |
-| Usure | `Taux vélos hors service` par quartier ; `Temps station vide` et `Temps station pleine` par heure ; nuage `Minutes par borne` x `Taux vélos hors service` |
-| Rentabilité | cartes `Recette`, `Coût total`, `Taux de marge` ; `Marge` par arrondissement ; carte des stations colorée selon `Marge par trajet` ; `Stations déficitaires` |
+| [Usage de la flotte](../docs/powerbi/usage.png) | trajets par jour, rythme de la semaine, carte des stations |
+| [Impact météo](../docs/powerbi/meteo.png) | effet de la pluie, de la neige et de la température |
+| [Usure](../docs/powerbi/usure.png) | vélos et bornes hors service, intensité d'utilisation par quartier |
+| [Rentabilité](../docs/powerbi/rentabilite.png) | recette, coût et marge estimés par arrondissement et par station |
 
-La page Usure ne couvre que la période où le collecteur a tourné.
+## Modèle
+
+Schéma en étoile. Faits : `Usage`, `StationJour`, `Equipements`.
+Dimensions : `Date`, `Station`, `Meteo`, `TypeVelo`. Les mesures DAX sont dans la table `Mesures`,
+et recopiées dans [mesures.dax](mesures.dax) pour les lire sans Power BI.
+
+La page Usure ne couvre que la période où le collecteur a tourné ; elle est affichée sur la page.

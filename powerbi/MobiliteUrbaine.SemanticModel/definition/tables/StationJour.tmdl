@@ -1,0 +1,85 @@
+table StationJour
+	lineageTag: e8194703-1f4c-5b11-86a7-706d4c4fde35
+
+	column jour
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: fbd80d2c-dbdc-52cf-951e-01904ff71a41
+		summarizeBy: none
+		sourceColumn: jour
+
+	column station_id
+		dataType: string
+		lineageTag: c2b5fef2-ec8c-5908-ab16-3118082c4e76
+		summarizeBy: none
+		sourceColumn: station_id
+
+	column type_velo
+		dataType: string
+		lineageTag: 98b13173-2a27-528f-bdc2-f3ce90e2c9d1
+		summarizeBy: none
+		sourceColumn: type_velo
+
+	column departs
+		dataType: int64
+		lineageTag: 96e4a102-09ca-544a-9d4e-1cf3de64404a
+		summarizeBy: none
+		sourceColumn: departs
+
+	column arrivees
+		dataType: int64
+		lineageTag: f116bcb6-fda5-5ab7-832c-15ff0d210541
+		summarizeBy: none
+		sourceColumn: arrivees
+
+	column minutes
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e2f17f0c-e0ea-55ca-876b-931ee2ce11f6
+		summarizeBy: none
+		sourceColumn: minutes
+
+	column km
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f97226b4-0c9c-5fc1-91b0-f6aadd4d373d
+		summarizeBy: none
+		sourceColumn: km
+
+	column recette_usage
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 0cc6a242-c9a5-5454-9f45-5ba2bdc1434a
+		summarizeBy: none
+		sourceColumn: recette_usage
+
+	column recette_abonnement
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f5acfa51-7a0b-52e4-80ac-6f7041221838
+		summarizeBy: none
+		sourceColumn: recette_abonnement
+
+	column cout_usure
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d6f20f93-fb24-5366-be72-d302123774be
+		summarizeBy: none
+		sourceColumn: cout_usure
+
+	column cout_exploitation
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 336f8f63-40a0-5cd5-9f06-9410786854ef
+		summarizeBy: none
+		sourceColumn: cout_exploitation
+
+	partition StationJour = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Serveur, Base),
+				    Lignes = Source{[Schema = "mart", Item = "station_jour"]}[Data],
+				    Types = Table.TransformColumnTypes(Lignes, {{"jour", type date}, {"station_id", type text}, {"type_velo", type text}, {"departs", Int64.Type}, {"arrivees", Int64.Type}, {"minutes", type number}, {"km", type number}, {"recette_usage", type number}, {"recette_abonnement", type number}, {"cout_usure", type number}, {"cout_exploitation", type number}})
+				in
+				    Types

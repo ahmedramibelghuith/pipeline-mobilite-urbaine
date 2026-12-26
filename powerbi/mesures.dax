@@ -1,58 +1,91 @@
 // ---------- Usage de la flotte ----------
 
-Trajets = SUM ( Usage[trajets] )
+Trajets =
+SUM ( Usage[trajets] )
 
-Durée moyenne (min) = DIVIDE ( SUM ( Usage[minutes] ), [Trajets] )
+Trajets par jour =
+DIVIDE ( [Trajets], DISTINCTCOUNT ( Usage[jour] ) )
 
-Distance moyenne (km) = DIVIDE ( SUM ( Usage[km] ), [Trajets] )
+Trajets par heure =
+DIVIDE ( [Trajets], DISTINCTCOUNT ( Usage[heure] ) )
 
-Trajets par jour = DIVIDE ( [Trajets], DISTINCTCOUNT ( Usage[jour] ) )
+Milliers de trajets par heure =
+[Trajets par heure]
+
+Trajets moyenne 7 j =
+VAR Fenetre = DATESINPERIOD ( 'Date'[jour], MAX ( 'Date'[jour] ), -7, DAY )
+VAR Jours = CALCULATE ( DISTINCTCOUNT ( Usage[jour] ), Fenetre )
+RETURN
+    IF ( NOT ISBLANK ( [Trajets] ) && Jours = 7, AVERAGEX ( Fenetre, [Trajets] ) )
 
 Part électrique =
-DIVIDE ( CALCULATE ( [Trajets], Usage[type_velo] = "electrique" ), [Trajets] )
+DIVIDE ( CALCULATE ( [Trajets], KEEPFILTERS ( TypeVelo[type_velo] = "electrique" ) ), [Trajets] )
 
 Part abonnés =
 DIVIDE ( CALCULATE ( [Trajets], Usage[type_usager] = "member" ), [Trajets] )
 
-Trajets mois précédent =
-CALCULATE ( [Trajets], DATEADD ( 'Date'[jour], -1, MONTH ) )
+Durée moyenne =
+DIVIDE ( SUM ( Usage[minutes] ), [Trajets] )
 
-Évolution mensuelle =
-DIVIDE ( [Trajets] - [Trajets mois précédent], [Trajets mois précédent] )
+Distance moyenne =
+DIVIDE ( SUM ( Usage[km] ), [Trajets] )
 
-Trajets moyenne 7 j =
-AVERAGEX (
-    DATESINPERIOD ( 'Date'[jour], MAX ( 'Date'[jour] ), -7, DAY ),
-    [Trajets]
-)
+Départs =
+SUM ( StationJour[departs] )
+
+Longitude =
+IF ( [Départs] > 0, AVERAGE ( Station[lng] ) )
+
+Latitude =
+IF ( [Départs] > 0, AVERAGE ( Station[lat] ) )
+
+Départs par jour =
+DIVIDE ( [Départs], CALCULATE ( DISTINCTCOUNT ( StationJour[jour] ), ALL ( Station ) ) )
 
 // ---------- Météo ----------
-// On raisonne en trajets par heure : il y a bien plus d'heures sèches que d'heures de pluie.
-
-Trajets par heure = DIVIDE ( [Trajets], DISTINCTCOUNT ( Usage[heure] ) )
 
 Trajets par heure (sec) =
-CALCULATE ( [Trajets par heure], REMOVEFILTERS ( Meteo[temps] ), Meteo[temps] = "Sec" )
+CALCULATE ( [Trajets par heure], REMOVEFILTERS ( Meteo ), Meteo[temps] = "Sec" )
 
-// Compare chaque heure de la journée avec elle-même, pour ne pas confondre
-// l'effet de la pluie et celui de la nuit.
 Impact météo =
-VAR Heures =
+// chaque heure est comparée aux heures sèches du même mois,
+// à la même heure et au même type de jour
+VAR Groupes =
     ADDCOLUMNS (
-        VALUES ( Usage[heure_du_jour] ),
-        "@obs", [Trajets par heure],
+        SUMMARIZE ( Usage, 'Date'[annee_mois], 'Date'[est_weekend], Usage[heure_du_jour] ),
+        "@trajets", [Trajets],
+        "@heures", CALCULATE ( DISTINCTCOUNT ( Usage[heure] ) ),
         "@sec", [Trajets par heure (sec)]
     )
-VAR Valides = FILTER ( Heures, NOT ISBLANK ( [@obs] ) && NOT ISBLANK ( [@sec] ) )
+VAR Comparables = FILTER ( Groupes, NOT ISBLANK ( [@sec] ) )
 RETURN
-    DIVIDE ( SUMX ( Valides, [@obs] ), SUMX ( Valides, [@sec] ) ) - 1
+    DIVIDE ( SUMX ( Comparables, [@trajets] ), SUMX ( Comparables, [@heures] * [@sec] ) ) - 1
+
+Impact pluie =
+CALCULATE ( [Impact météo], Meteo[temps] IN { "Pluie faible", "Pluie forte" } )
+
+Impact neige =
+CALCULATE ( [Impact météo], Meteo[temps] = "Neige" )
+
+Heures observées =
+DISTINCTCOUNT ( Usage[heure] )
+
+Heures de neige =
+CALCULATE ( [Heures observées], Meteo[temps] = "Neige" )
+
+Température moyenne =
+AVERAGEX ( VALUES ( Usage[heure] ), CALCULATE ( AVERAGE ( Meteo[temperature_c] ), CROSSFILTER ( Usage[heure], Meteo[heure], BOTH ) ) )
 
 // ---------- Usure des équipements ----------
 
-Relevés = SUM ( Equipements[nb_releves] )
+Relevés =
+SUMX ( VALUES ( Equipements[heure] ), CALCULATE ( MAX ( Equipements[nb_releves] ) ) )
 
-Vélos hors service =
-DIVIDE ( SUMX ( Equipements, Equipements[velos_hs] * Equipements[nb_releves] ), [Relevés] )
+Période des relevés =
+VAR Debut = MIN ( Equipements[jour] )
+VAR Fin = MAX ( Equipements[jour] )
+RETURN
+    IF ( Debut = Fin, FORMAT ( Debut, "dd/MM/yyyy" ), FORMAT ( Debut, "dd/MM/yyyy" ) & " - " & FORMAT ( Fin, "dd/MM/yyyy" ) )
 
 Taux vélos hors service =
 DIVIDE (
@@ -65,34 +98,53 @@ DIVIDE (
     SUMX ( Equipements, Equipements[bornes_hs] * Equipements[nb_releves] ),
     SUMX (
         Equipements,
-        ( Equipements[bornes_hs] + Equipements[bornes_libres]
-            + Equipements[velos_hs] + Equipements[velos_dispo] ) * Equipements[nb_releves]
+        ( Equipements[bornes_hs] + Equipements[bornes_libres] + Equipements[velos_hs] + Equipements[velos_dispo] )
+            * Equipements[nb_releves]
     )
 )
 
-Temps station vide = DIVIDE ( SUM ( Equipements[releves_vide] ), [Relevés] )
+Temps station vide =
+DIVIDE ( SUM ( Equipements[releves_vide] ), SUM ( Equipements[nb_releves] ) )
 
-Temps station pleine = DIVIDE ( SUM ( Equipements[releves_pleine] ), [Relevés] )
+Minutes par borne et par jour =
+VAR Stations =
+    FILTER (
+        ADDCOLUMNS (
+            VALUES ( Station[station_id] ),
+            "@minutes", CALCULATE ( SUM ( StationJour[minutes] ) ),
+            "@bornes", CALCULATE ( SUM ( Station[capacite] ) )
+        ),
+        [@minutes] > 0 && [@bornes] > 0
+    )
+VAR Jours = CALCULATE ( DISTINCTCOUNT ( StationJour[jour] ), ALL ( Station ) )
+RETURN
+    DIVIDE ( SUMX ( Stations, [@minutes] ), SUMX ( Stations, [@bornes] ) * Jours )
 
-Minutes par borne =
-DIVIDE ( SUM ( StationJour[minutes] ), SUM ( Station[capacite] ) )
-
-// ---------- Rentabilité (estimation, voir README) ----------
+// ---------- Rentabilité ----------
 
 Recette =
 SUM ( StationJour[recette_usage] ) + SUM ( StationJour[recette_abonnement] )
 
-Coût usure = SUM ( StationJour[cout_usure] )
+Coût total =
+SUM ( StationJour[cout_usure] ) + SUM ( StationJour[cout_exploitation] )
 
-Coût total = [Coût usure] + SUM ( StationJour[cout_exploitation] )
+Marge =
+[Recette] - [Coût total]
 
-Marge = [Recette] - [Coût total]
+Taux de marge =
+DIVIDE ( [Marge], [Recette] )
 
-Taux de marge = DIVIDE ( [Marge], [Recette] )
+Recette par trajet =
+DIVIDE ( [Recette], [Départs] )
 
-Marge par trajet = DIVIDE ( [Marge], SUM ( StationJour[departs] ) )
+Coût par trajet =
+DIVIDE ( [Coût total], [Départs] )
 
-Départs = SUM ( StationJour[departs] )
+Marge par trajet =
+DIVIDE ( [Marge], [Départs] )
 
 Stations déficitaires =
 COUNTROWS ( FILTER ( VALUES ( Station[station_id] ), [Départs] > 0 && [Marge] < 0 ) )
+
+Part stations déficitaires =
+DIVIDE ( [Stations déficitaires], COUNTROWS ( FILTER ( VALUES ( Station[station_id] ), [Départs] > 0 ) ) )

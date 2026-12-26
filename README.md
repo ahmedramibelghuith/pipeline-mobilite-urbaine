@@ -3,10 +3,16 @@
 Pipeline de données sur les vélos en libre-service de New York (Citi Bike) :
 collecte, traitement Spark, entrepôt PostgreSQL et restitution Power BI / Excel.
 
-![Usage, météo, carte des stations, rentabilité et usure](docs/apercu.png)
+![Page Usage de la flotte](docs/powerbi/usage.png)
 
-*Aperçu dessiné en Python à partir des marts PostgreSQL ([docs/apercu.py](docs/apercu.py)).
-Le modèle et les mesures Power BI sont dans [powerbi/](powerbi/).*
+| Impact météo | Usure | Rentabilité |
+|---|---|---|
+| ![Impact météo](docs/powerbi/meteo.png) | ![Usure](docs/powerbi/usure.png) | ![Rentabilité](docs/powerbi/rentabilite.png) |
+
+[Ce que mesurent ces indicateurs et ce qu'ils permettent de décider](docs/kpis.md)
+
+Le rapport Power BI est dans [powerbi/](powerbi/). Une [version statique](docs/apercu.png) est aussi
+générée en Python à partir des marts ([docs/apercu.py](docs/apercu.py)).
 
 ## Architecture
 
@@ -96,6 +102,7 @@ Le chargement s'arrête si le nombre de trajets s'écarte de plus de 5 % du chif
   (`config/tarifs.csv`) à chaque trajet. Les occasionnels sont tous comptés au trajet simple,
   car les données ne distinguent pas les pass journée. Les abonnements et les charges sont
   ensuite calés sur les comptes 2024 de NYC DOT, à partir des seuls trajets 2024 chargés.
+  Le sponsoring (12,7 M$ en 2024) n'est pas compté.
 - **Usure.** Les trajets ne contiennent pas d'identifiant de vélo. L'usure se lit au niveau de
   la station, avec les vélos et bornes hors service et les minutes d'utilisation.
   Les taux hors service datent des relevés du collecteur, pas de la période des trajets.

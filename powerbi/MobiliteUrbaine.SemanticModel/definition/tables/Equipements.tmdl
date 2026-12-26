@@ -1,0 +1,85 @@
+table Equipements
+	lineageTag: fdd51b57-4bf9-5be5-a398-d1d34cfcc2ea
+
+	column heure
+		dataType: dateTime
+		formatString: dd/mm/yyyy hh:nn
+		lineageTag: 11d53940-2557-5101-bfcc-c6b86e82aeea
+		summarizeBy: none
+		sourceColumn: heure
+
+	column jour
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: fa8084a3-d8ce-5107-a4f4-f86a156f5c5c
+		summarizeBy: none
+		sourceColumn: jour
+
+	column station_id
+		dataType: string
+		lineageTag: be9ce6b9-430d-5c49-810e-d99bb69066d0
+		summarizeBy: none
+		sourceColumn: station_id
+
+	column nb_releves
+		dataType: int64
+		lineageTag: fed184b1-212d-5449-a2ed-c52b70d898de
+		summarizeBy: none
+		sourceColumn: nb_releves
+
+	column velos_dispo
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 40e5c666-c88f-52d7-8189-5a2aff6cc19c
+		summarizeBy: none
+		sourceColumn: velos_dispo
+
+	column vae_dispo
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ed798ece-a7f8-537f-b3a4-69c8cb0a7d1b
+		summarizeBy: none
+		sourceColumn: vae_dispo
+
+	column velos_hs
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e0599120-55f7-53f9-b720-6c585ce94719
+		summarizeBy: none
+		sourceColumn: velos_hs
+
+	column bornes_libres
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c74ad450-4e69-5985-8510-6c452162243d
+		summarizeBy: none
+		sourceColumn: bornes_libres
+
+	column bornes_hs
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 45230eaa-982f-5ae5-b435-5f1a53dd44ab
+		summarizeBy: none
+		sourceColumn: bornes_hs
+
+	column releves_vide
+		dataType: int64
+		lineageTag: 04253b53-b8b6-5b94-8b42-ab84e65cbfd0
+		summarizeBy: none
+		sourceColumn: releves_vide
+
+	column releves_pleine
+		dataType: int64
+		lineageTag: 8b25c8bd-3ce9-578f-b0fb-53d3c94477b1
+		summarizeBy: none
+		sourceColumn: releves_pleine
+
+	partition Equipements = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Serveur, Base),
+				    Lignes = Source{[Schema = "mart", Item = "etat_equipements"]}[Data],
+				    Types = Table.TransformColumnTypes(Lignes, {{"heure", type datetime}, {"jour", type date}, {"station_id", type text}, {"nb_releves", Int64.Type}, {"velos_dispo", type number}, {"vae_dispo", type number}, {"velos_hs", type number}, {"bornes_libres", type number}, {"bornes_hs", type number}, {"releves_vide", Int64.Type}, {"releves_pleine", Int64.Type}})
+				in
+				    Types

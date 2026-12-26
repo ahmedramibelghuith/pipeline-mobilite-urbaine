@@ -1,0 +1,70 @@
+table Meteo
+	lineageTag: cabd0b91-32af-514e-b1c2-26a6262208d6
+
+	column heure
+		dataType: dateTime
+		formatString: dd/mm/yyyy hh:nn
+		lineageTag: bb6af056-6a01-52c6-ad95-6a3f648c15f9
+		summarizeBy: none
+		sourceColumn: heure
+
+	column temperature_c
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 575248b3-74e9-53da-9ec6-d68690bc00ef
+		summarizeBy: none
+		sourceColumn: temperature_c
+
+	column pluie_mm
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 8e6bad91-fed4-5fae-afe3-4d28f47b9c01
+		summarizeBy: none
+		sourceColumn: pluie_mm
+
+	column neige_cm
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 01534185-dc8b-5927-94fa-5185e809464f
+		summarizeBy: none
+		sourceColumn: neige_cm
+
+	column vent_kmh
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 17dc3289-9cd7-5d71-bac4-937dc129a53d
+		summarizeBy: none
+		sourceColumn: vent_kmh
+
+	column temps
+		dataType: string
+		lineageTag: c159b1f4-fad2-5f9f-bf0b-5458b4935fd9
+		summarizeBy: none
+		sourceColumn: temps
+
+	column tranche_temperature
+		dataType: string
+		lineageTag: 726dc297-09b3-543f-821c-4ec04ffa1326
+		summarizeBy: none
+		sourceColumn: tranche_temperature
+		sortByColumn: ordre_tranche
+
+	column ordre_tranche
+		dataType: int64
+		isHidden
+		lineageTag: 52b7321f-b085-5026-b73f-75f22ec13eab
+		summarizeBy: none
+		sourceColumn: ordre_tranche
+
+	partition Meteo = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Serveur, Base),
+				    Lignes = Source{[Schema = "dwh", Item = "meteo_horaire"]}[Data],
+				    Types = Table.TransformColumnTypes(Lignes, {{"heure", type datetime}, {"temperature_c", type number}, {"pluie_mm", type number}, {"neige_cm", type number}, {"vent_kmh", type number}}),
+				    Temps = Table.AddColumn(Types, "temps", each if [neige_cm] > 0 then "Neige" else if [pluie_mm] >= 1 then "Pluie forte" else if [pluie_mm] > 0 then "Pluie faible" else "Sec", type text),
+				    Tranche = Table.AddColumn(Temps, "tranche_temperature", each if [temperature_c] < 0 then "< 0 °C" else if [temperature_c] < 5 then "0 à 5 °C" else if [temperature_c] < 10 then "5 à 10 °C" else if [temperature_c] < 15 then "10 à 15 °C" else "15 °C et +", type text),
+				    Ordre = Table.AddColumn(Tranche, "ordre_tranche", each if [temperature_c] < 0 then 1 else if [temperature_c] < 5 then 2 else if [temperature_c] < 10 then 3 else if [temperature_c] < 15 then 4 else 5, Int64.Type)
+				in
+				    Ordre
