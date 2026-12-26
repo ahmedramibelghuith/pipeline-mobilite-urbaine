@@ -8,6 +8,8 @@ table StationJour
 		summarizeBy: none
 		sourceColumn: jour
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column station_id
 		dataType: string
 		lineageTag: c2b5fef2-ec8c-5908-ab16-3118082c4e76
@@ -83,3 +85,4 @@ table StationJour
 				    Types = Table.TransformColumnTypes(Lignes, {{"jour", type date}, {"station_id", type text}, {"type_velo", type text}, {"departs", Int64.Type}, {"arrivees", Int64.Type}, {"minutes", type number}, {"km", type number}, {"recette_usage", type number}, {"recette_abonnement", type number}, {"cout_usure", type number}, {"cout_exploitation", type number}})
 				in
 				    Types
+

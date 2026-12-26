@@ -1,0 +1,126 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1428.8722920529233,
+            "y": 311.21016002881072
+          },
+          "nodeIndex": "Mesures",
+          "nodeLineageTag": "73bf556a-a412-5976-8c93-b85e374bfc4c",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 624.03015204058829,
+            "y": 354.74439410311044
+          },
+          "nodeIndex": "Date",
+          "nodeLineageTag": "ce0f9b29-0db6-50d5-bab3-89038e3ebe90",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 337.00247144485144,
+            "y": 572.42032005762155
+          },
+          "nodeIndex": "Equipements",
+          "nodeLineageTag": "fdd51b57-4bf9-5be5-a398-d1d34cfcc2ea",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 908.467666285576,
+            "y": 214.29825755887896
+          },
+          "nodeIndex": "Meteo",
+          "nodeLineageTag": "cabd0b91-32af-514e-b1c2-26a6262208d6",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 342.49386057551772
+          },
+          "nodeIndex": "Station",
+          "nodeLineageTag": "0dbeb3d5-e55e-5f8a-a82b-5e76ee4b626b",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 337.02686172590165,
+            "y": 102.10735235446953
+          },
+          "nodeIndex": "StationJour",
+          "nodeLineageTag": "e8194703-1f4c-5b11-86a7-706d4c4fde35",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 624.05313141712884,
+            "y": -48.994807928060254
+          },
+          "nodeIndex": "TypeVelo",
+          "nodeLineageTag": "a5a2c644-e8bc-5204-b3c5-f77f70aac5ad",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1194.8722920529233,
+            "y": -50
+          },
+          "nodeIndex": "Usage",
+          "nodeLineageTag": "c3fa0389-4d7f-5c67-bc38-2e5c428ccedb",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Toutes les tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Toutes les tables",
+  "defaultDiagram": "Toutes les tables"
+}

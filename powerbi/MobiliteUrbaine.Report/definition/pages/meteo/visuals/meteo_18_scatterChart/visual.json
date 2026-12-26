@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "meteo_18_scatterChart",
   "position": {
     "x": 24,
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Date.jour",
-              "nativeQueryRef": "jour"
+              "nativeQueryRef": "jour",
+              "active": true
             }
           ]
         },
@@ -45,7 +46,8 @@
                 }
               },
               "queryRef": "Mesures.Température moyenne",
-              "nativeQueryRef": "Température moyenne"
+              "nativeQueryRef": "Température moyenne",
+              "active": true
             }
           ]
         },

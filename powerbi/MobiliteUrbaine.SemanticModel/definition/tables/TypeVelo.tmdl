@@ -21,3 +21,4 @@ table TypeVelo
 				    type table [type_velo = text, libelle = text],
 				    {{"electrique", "Électrique"}, {"classique", "Classique"}}
 				)
+

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "usage_08_pivotTable",
   "position": {
     "x": 24,
@@ -13,25 +13,6 @@
     "visualType": "pivotTable",
     "query": {
       "queryState": {
-        "Rows": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Date"
-                    }
-                  },
-                  "Property": "nom_jour"
-                }
-              },
-              "queryRef": "Date.nom_jour",
-              "nativeQueryRef": "nom_jour",
-              "displayName": "Jour"
-            }
-          ]
-        },
         "Columns": {
           "projections": [
             {
@@ -47,7 +28,28 @@
               },
               "queryRef": "Usage.heure_du_jour",
               "nativeQueryRef": "heure_du_jour",
+              "active": true,
               "displayName": "Heure"
+            }
+          ]
+        },
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Date"
+                    }
+                  },
+                  "Property": "nom_jour"
+                }
+              },
+              "queryRef": "Date.nom_jour",
+              "nativeQueryRef": "nom_jour",
+              "active": true,
+              "displayName": "Jour"
             }
           ]
         },
@@ -148,7 +150,7 @@
             "autoSizeColumnWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },

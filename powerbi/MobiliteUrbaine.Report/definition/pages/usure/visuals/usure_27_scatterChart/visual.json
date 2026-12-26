@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "usure_27_scatterChart",
   "position": {
     "x": 648,
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Station.quartier",
-              "nativeQueryRef": "quartier"
+              "nativeQueryRef": "quartier",
+              "active": true
             }
           ]
         },
@@ -63,7 +64,8 @@
                 }
               },
               "queryRef": "Mesures.Minutes par borne et par jour",
-              "nativeQueryRef": "Minutes par borne et par jour"
+              "nativeQueryRef": "Minutes par borne et par jour",
+              "active": true
             }
           ]
         },

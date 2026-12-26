@@ -1,7 +1,7 @@
 table Mesures
 	lineageTag: 73bf556a-a412-5976-8c93-b85e374bfc4c
 
-	measure 'Trajets' = SUM ( Usage[trajets] )
+	measure Trajets = SUM ( Usage[trajets] )
 		formatString: #,0
 		displayFolder: Usage de la flotte
 		lineageTag: ef995496-448e-529d-9110-6621c3f45f27
@@ -50,17 +50,17 @@ table Mesures
 		displayFolder: Usage de la flotte
 		lineageTag: 71642727-d259-596f-b2c0-0082dc97c6e0
 
-	measure 'Départs' = SUM ( StationJour[departs] )
+	measure Départs = SUM ( StationJour[departs] )
 		formatString: #,0
 		displayFolder: Usage de la flotte
 		lineageTag: 5664945e-e854-5059-bc7e-1ec284651f55
 
-	measure 'Longitude' = IF ( [Départs] > 0, AVERAGE ( Station[lng] ) )
+	measure Longitude = IF ( [Départs] > 0, AVERAGE ( Station[lng] ) )
 		formatString: 0.0000
 		displayFolder: Usage de la flotte
 		lineageTag: b13643f7-bc12-56ec-8a83-0d7b6ac94309
 
-	measure 'Latitude' = IF ( [Départs] > 0, AVERAGE ( Station[lat] ) )
+	measure Latitude = IF ( [Départs] > 0, AVERAGE ( Station[lat] ) )
 		formatString: 0.0000
 		displayFolder: Usage de la flotte
 		lineageTag: 02ced1ea-d3f1-5a08-a032-4f7c9611ef85
@@ -117,7 +117,7 @@ table Mesures
 		displayFolder: Météo
 		lineageTag: e41e04b8-ec03-56f3-b701-43a2c86c0c8b
 
-	measure 'Relevés' = SUMX ( VALUES ( Equipements[heure] ), CALCULATE ( MAX ( Equipements[nb_releves] ) ) )
+	measure Relevés = SUMX ( VALUES ( Equipements[heure] ), CALCULATE ( MAX ( Equipements[nb_releves] ) ) )
 		formatString: #,0
 		displayFolder: Usure des équipements
 		lineageTag: 45d2371f-6e93-551e-af63-0a258ad635de
@@ -174,7 +174,7 @@ table Mesures
 		displayFolder: Usure des équipements
 		lineageTag: 63a041c7-2c08-5b67-b89a-68fc3d298f0f
 
-	measure 'Recette' = SUM ( StationJour[recette_usage] ) + SUM ( StationJour[recette_abonnement] )
+	measure Recette = SUM ( StationJour[recette_usage] ) + SUM ( StationJour[recette_abonnement] )
 		formatString: #,0,,.0 "M$"
 		displayFolder: Rentabilité
 		lineageTag: 13082e60-b3c1-57fd-8651-26aba6f5c6bb
@@ -184,7 +184,7 @@ table Mesures
 		displayFolder: Rentabilité
 		lineageTag: ff516c67-65db-58b1-a45d-62e94d2ea5c4
 
-	measure 'Marge' = [Recette] - [Coût total]
+	measure Marge = [Recette] - [Coût total]
 		formatString: #,0 $
 		displayFolder: Rentabilité
 		lineageTag: 29f155ee-e0a3-5a32-aae0-3df28d04f84f
@@ -228,5 +228,5 @@ table Mesures
 
 	partition Mesures = m
 		mode: import
-		source =
-				#table(type table [vide = text], {})
+		source = #table(type table [vide = text], {})
+

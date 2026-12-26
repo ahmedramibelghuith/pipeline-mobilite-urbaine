@@ -24,16 +24,16 @@ table Station
 	column lat
 		dataType: double
 		formatString: #,0.00
-		dataCategory: Latitude
 		lineageTag: 57dc1bc6-9732-5419-ace9-046d22fe64b0
+		dataCategory: Latitude
 		summarizeBy: none
 		sourceColumn: lat
 
 	column lng
 		dataType: double
 		formatString: #,0.00
-		dataCategory: Longitude
 		lineageTag: 639352fc-0cec-5422-b68a-e2efd40b1b7f
+		dataCategory: Longitude
 		summarizeBy: none
 		sourceColumn: lng
 
@@ -64,3 +64,4 @@ table Station
 				    Types = Table.TransformColumnTypes(Lignes, {{"station_id", type text}, {"gbfs_id", type text}, {"nom", type text}, {"lat", type number}, {"lng", type number}, {"capacite", Int64.Type}, {"arrondissement", type text}, {"quartier", type text}})
 				in
 				    Types
+

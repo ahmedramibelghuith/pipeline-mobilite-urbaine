@@ -68,3 +68,4 @@ table Meteo
 				    Ordre = Table.AddColumn(Tranche, "ordre_tranche", each if [temperature_c] < 0 then 1 else if [temperature_c] < 5 then 2 else if [temperature_c] < 10 then 3 else if [temperature_c] < 15 then 4 else 5, Int64.Type)
 				in
 				    Ordre
+

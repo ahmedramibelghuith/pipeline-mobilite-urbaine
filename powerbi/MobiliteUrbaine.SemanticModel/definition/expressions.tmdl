@@ -1,6 +1,10 @@
 expression Serveur = "localhost:5433" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	lineageTag: f3a07897-50d0-507b-bf5d-ec3dab907545
 
+	annotation PBI_ResultType = Text
+
 expression Base = "mobilite" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	lineageTag: 62d528ab-e920-5c5d-910a-a242ca1474db
+
+	annotation PBI_ResultType = Text
 

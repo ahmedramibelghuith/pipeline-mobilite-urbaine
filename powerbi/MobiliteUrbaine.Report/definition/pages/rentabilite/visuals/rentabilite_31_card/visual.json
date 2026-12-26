@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "rentabilite_31_card",
   "position": {
-    "x": 336.0,
+    "x": 336,
     "y": 78,
     "z": 31000,
     "height": 92,
-    "width": 296.0,
+    "width": 296,
     "tabOrder": 31000
   },
   "visual": {

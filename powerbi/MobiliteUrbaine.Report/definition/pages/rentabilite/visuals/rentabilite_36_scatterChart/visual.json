@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "rentabilite_36_scatterChart",
   "position": {
     "x": 600,
@@ -27,7 +27,26 @@
                 }
               },
               "queryRef": "Station.nom",
-              "nativeQueryRef": "nom"
+              "nativeQueryRef": "nom",
+              "active": true
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Marge par trajet"
+                }
+              },
+              "queryRef": "Mesures.Marge par trajet",
+              "nativeQueryRef": "Marge par trajet"
             }
           ]
         },
@@ -46,6 +65,7 @@
               },
               "queryRef": "Mesures.Longitude",
               "nativeQueryRef": "Longitude",
+              "active": true,
               "displayName": "Longitude"
             }
           ]
@@ -66,24 +86,6 @@
               "queryRef": "Mesures.Latitude",
               "nativeQueryRef": "Latitude",
               "displayName": "Latitude"
-            }
-          ]
-        },
-        "Tooltips": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Mesures"
-                    }
-                  },
-                  "Property": "Marge par trajet"
-                }
-              },
-              "queryRef": "Mesures.Marge par trajet",
-              "nativeQueryRef": "Marge par trajet"
             }
           ]
         }

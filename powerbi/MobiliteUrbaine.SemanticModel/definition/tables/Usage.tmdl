@@ -15,6 +15,8 @@ table Usage
 		summarizeBy: none
 		sourceColumn: jour
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column heure_du_jour
 		dataType: int64
 		lineageTag: 2eefc903-f6ac-56c1-943b-6d971fbfd80b
@@ -69,3 +71,6 @@ table Usage
 				    Types = Table.TransformColumnTypes(Lignes, {{"heure", type datetime}, {"jour", type date}, {"heure_du_jour", Int64.Type}, {"type_velo", type text}, {"type_usager", type text}, {"trajets", Int64.Type}, {"minutes", type number}, {"km", type number}, {"recette_usage", type number}})
 				in
 				    Types
+
+	annotation PBI_ResultType = Table
+

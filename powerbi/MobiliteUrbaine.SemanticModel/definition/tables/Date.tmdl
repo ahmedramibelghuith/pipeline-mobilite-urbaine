@@ -10,6 +10,8 @@ table Date
 		summarizeBy: none
 		sourceColumn: jour
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column annee
 		dataType: int64
 		lineageTag: 19c994af-8f36-537b-a497-c02981f18793
@@ -63,3 +65,4 @@ table Date
 				    Types = Table.TransformColumnTypes(Lignes, {{"jour", type date}, {"annee", Int64.Type}, {"mois", Int64.Type}, {"nom_mois", type text}, {"annee_mois", Int64.Type}, {"jour_semaine", Int64.Type}, {"nom_jour", type text}, {"est_weekend", type logical}})
 				in
 				    Types
+

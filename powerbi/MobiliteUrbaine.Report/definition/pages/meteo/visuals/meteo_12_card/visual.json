@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "meteo_12_card",
   "position": {
-    "x": 24.0,
+    "x": 24,
     "y": 78,
     "z": 12000,
     "height": 92,
-    "width": 296.0,
+    "width": 296,
     "tabOrder": 12000
   },
   "visual": {

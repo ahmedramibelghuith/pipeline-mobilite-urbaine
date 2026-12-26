@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "rentabilite_29_slicer",
   "position": {
     "x": 1016,
@@ -28,6 +28,7 @@
               },
               "queryRef": "TypeVelo.libelle",
               "nativeQueryRef": "libelle",
+              "active": true,
               "displayName": "Type de vélo"
             }
           ]
