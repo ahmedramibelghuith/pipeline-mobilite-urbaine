@@ -25,6 +25,14 @@
                       "fontSize": "18pt",
                       "color": "#191919"
                     }
+                  },
+                  {
+                    "value": "   Réalisé par Ahmed Rami Belghuith",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10pt",
+                      "color": "#666666"
+                    }
                   }
                 ]
               },
