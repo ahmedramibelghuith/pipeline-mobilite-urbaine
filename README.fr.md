@@ -11,7 +11,7 @@ collecte, traitement Spark, entrepôt PostgreSQL et restitution Power BI / Excel
 |---|---|---|
 | ![Impact météo](docs/powerbi/meteo.png) | ![Usure](docs/powerbi/usure.png) | ![Rentabilité](docs/powerbi/rentabilite.png) |
 
-[Ce que mesurent ces indicateurs et ce qu'ils permettent de décider](docs/kpis.md)
+[Ce que mesurent ces indicateurs et ce qu'ils permettent de décider](docs/kpis.fr.md)
 
 Le rapport Power BI est dans [powerbi/](powerbi/). Une [version statique](docs/apercu.png) est aussi
 générée en Python à partir des marts ([docs/apercu.py](docs/apercu.py)).

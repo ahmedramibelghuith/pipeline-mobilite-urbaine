@@ -11,7 +11,7 @@ a PostgreSQL warehouse, and reporting in Power BI and Excel.
 |---|---|---|
 | ![Weather impact](docs/powerbi/meteo.png) | ![Equipment wear](docs/powerbi/usure.png) | ![Profitability](docs/powerbi/rentabilite.png) |
 
-The dashboard is in French. [What the KPIs measure and which decisions they support](docs/kpis.md) (in French)
+The dashboard is in French. [What the KPIs measure and which decisions they support](docs/kpis.md).
 
 The Power BI report is in [powerbi/](powerbi/). A [static version](docs/apercu.png) is also
 generated in Python from the marts ([docs/apercu.py](docs/apercu.py)).
