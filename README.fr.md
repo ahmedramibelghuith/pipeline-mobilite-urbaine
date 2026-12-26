@@ -106,21 +106,10 @@ Le chargement s'arrête si le nombre de trajets s'écarte de plus de 5 % du chif
 - `dwh` : `fact_trajets` (partitionnée par mois), `fact_etat_station`, `maintenance_mensuelle`, `dim_station`, `dim_date`, `meteo_horaire`
 - `mart` : `usage_horaire`, `station_jour`, `flux_quartiers`, `etat_equipements`, `maintenance`
 
-## Limites
+## Prochaines étapes
 
-- **Rentabilité = estimation.** La recette d'usage applique les tarifs publics
-  (`config/tarifs.csv`) à chaque trajet. Les occasionnels sont tous comptés au trajet simple,
-  car les données ne distinguent pas les pass journée. Les abonnements et les charges sont
-  ensuite calés sur les comptes 2024 de NYC DOT, à partir des seuls trajets 2024 chargés.
-  Le sponsoring (12,7 M$ en 2024) n'est pas compté.
-- **Usure.** Les trajets ne contiennent pas d'identifiant de vélo. L'usure se lit
-  dans les rapports mensuels de l'exploitant, pour l'ensemble du réseau, et dans les minutes
-  d'utilisation par station. Les rapports de décembre 2024 et janvier 2025 répètent à l'unité près
-  les réparations de novembre : `mart.maintenance` écarte ces valeurs.
-  Seul le taux de vélos hors service par arrondissement vient du collecteur, le 25 décembre 2026.
-- **Distance** à vol d'oiseau, donc inférieure à la distance parcourue.
-
-## Prochaine étape
-
-Laisser tourner le collecteur plusieurs semaines pour vérifier l'écart entre arrondissements,
-qui repose pour l'instant sur 120 relevés du 25 décembre 2026.
+- **Rentabilité :** ajouter le sponsoring (12,7 M$ en 2024) à l'estimation, qui repose pour l'instant
+  sur les tarifs publics et les comptes 2024 de NYC DOT.
+- **Usure :** relever l'état des stations sur plusieurs semaines pour confirmer l'écart entre
+  arrondissements, qui repose sur 120 relevés du 25 décembre 2026.
+- **Distance :** remplacer la distance à vol d'oiseau par celle des itinéraires cyclables.

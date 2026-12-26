@@ -105,21 +105,10 @@ The load stops if the trip count differs from the NYC DOT figure by more than 5%
 - `dwh`: `fact_trajets` (partitioned by month), `fact_etat_station`, `maintenance_mensuelle`, `dim_station`, `dim_date`, `meteo_horaire`
 - `mart`: `usage_horaire`, `station_jour`, `flux_quartiers`, `etat_equipements`, `maintenance`
 
-## Limitations
+## Next steps
 
-- **Profitability is an estimate.** Usage revenue applies the public prices
-  (`config/tarifs.csv`) to each trip. Casual riders are all counted as single rides,
-  because the data does not identify day passes. Memberships and expenses are then
-  calibrated on NYC DOT's 2024 accounts, using only the 2024 trips loaded.
-  Sponsorship ($12.7M in 2024) is not included.
-- **Wear.** Trips have no bike ID. Wear is read from the operator's monthly reports,
-  for the whole system, and from minutes of use per station. The December 2024 and
-  January 2025 reports repeat November's repair count exactly, so `mart.maintenance`
-  leaves those values out. Only the share of out-of-service bikes by borough comes from
-  the collector, on December 25, 2026.
-- **Distance** is measured in a straight line, so it is shorter than the distance ridden.
-
-## Next step
-
-Keep the collector running for several weeks to check the gap between boroughs,
-which currently rests on 120 snapshots from December 25, 2026.
+- **Profitability:** add sponsorship ($12.7M in 2024) to the estimate, which currently rests on
+  public prices and NYC DOT's 2024 accounts.
+- **Wear:** collect several weeks of station data to confirm the gap between boroughs,
+  currently based on 120 snapshots from December 25, 2026.
+- **Distance:** replace straight-line distances with bike route distances.
