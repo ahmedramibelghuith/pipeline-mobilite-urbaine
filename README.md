@@ -41,10 +41,6 @@ Three months loaded by the `citibike_mensuel` DAG:
 | [NTA 2020, NYC Open Data](https://data.cityofnewyork.us/resource/9nt8-h7nd) | neighborhood boundaries | 262 areas |
 | [NYC DOT, 2024 accounts](https://www.nyc.gov/html/dot/downloads/pdf/2024-report-bike-share-financial-data.pdf) | system revenue and expenses | yearly |
 
-Why not the others:
-- **Vélib'** (Paris) publishes station status, but I found no trip history.
-- **NYC taxis (TLC)**: high volume, but zones instead of GPS coordinates, and nothing on equipment condition.
-
 ## Running the project
 
 You need Docker, about 6 GB of free RAM and 10 GB of disk space.

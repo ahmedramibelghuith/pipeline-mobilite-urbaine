@@ -41,10 +41,6 @@ Trois mois chargés par le DAG `citibike_mensuel` :
 | [NTA 2020, NYC Open Data](https://data.cityofnewyork.us/resource/9nt8-h7nd) | contours des quartiers | 262 zones |
 | [NYC DOT, comptes 2024](https://www.nyc.gov/html/dot/downloads/pdf/2024-report-bike-share-financial-data.pdf) | recettes et charges du réseau | annuel |
 
-Pourquoi pas les autres :
-- **Vélib'** publie l'état des stations, mais je n'ai pas trouvé d'historique des trajets.
-- **Taxis NYC (TLC)** : gros volume, mais des zones à la place des coordonnées GPS, et rien sur l'état du matériel.
-
 ## Lancer le projet
 
 Il faut Docker, environ 6 Go de RAM libre et 10 Go de disque.
