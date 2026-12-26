@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
-  "name": "usure_21_card",
+  "name": "usure_42_card",
   "position": {
-    "x": 273.6,
+    "x": 24.0,
     "y": 78,
-    "z": 21000,
+    "z": 42000,
     "height": 92,
     "width": 233.6,
-    "tabOrder": 21000
+    "tabOrder": 42000
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "Mesures"
                     }
                   },
-                  "Property": "Taux bornes hors service"
+                  "Property": "Disponibilité des stations"
                 }
               },
-              "queryRef": "Mesures.Taux bornes hors service",
-              "nativeQueryRef": "Taux bornes hors service"
+              "queryRef": "Mesures.Disponibilité des stations",
+              "nativeQueryRef": "Disponibilité des stations"
             }
           ]
         }
@@ -124,7 +124,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bornes hors service'"
+                  "Value": "'Disponibilité des stations'"
                 }
               }
             },

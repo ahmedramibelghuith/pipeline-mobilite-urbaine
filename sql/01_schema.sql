@@ -76,3 +76,16 @@ CREATE TABLE IF NOT EXISTS dwh.parametres_couts (
     valeur  double precision NOT NULL,
     source  text NOT NULL
 );
+
+-- chiffres des rapports d'exploitation, tels que publiés
+CREATE TABLE IF NOT EXISTS dwh.maintenance_mensuelle (
+    mois             date PRIMARY KEY,
+    trajets          integer NOT NULL,
+    flotte_moyenne   integer NOT NULL,
+    stations         integer NOT NULL,
+    reparations      integer NOT NULL,
+    velos_controles  integer NOT NULL,          -- vélos distincts
+    interventions    integer NOT NULL,          -- déplacements en station
+    disponibilite    double precision NOT NULL, -- "station uptime", entre 0 et 1
+    source           text NOT NULL
+);

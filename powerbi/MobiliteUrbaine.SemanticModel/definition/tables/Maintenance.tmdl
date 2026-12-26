@@ -1,0 +1,69 @@
+table Maintenance
+	lineageTag: 5f2ac3f6-93a0-51a9-b96c-ad60567b4d7e
+
+	column mois
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: ab62b55f-247a-5293-ab61-6ffaa58a037a
+		summarizeBy: none
+		sourceColumn: mois
+
+	column libelle
+		dataType: string
+		lineageTag: c80db1b3-1b9b-5cb1-8ed8-d3b1b825231c
+		summarizeBy: none
+		sourceColumn: libelle
+		sortByColumn: mois
+
+	column trajets
+		dataType: int64
+		lineageTag: 81c460b1-3984-5262-8212-66b48eb6a1f2
+		summarizeBy: none
+		sourceColumn: trajets
+
+	column flotte_moyenne
+		dataType: int64
+		lineageTag: 6c4bd1e0-243c-5c33-ae1c-9dc50a56dbab
+		summarizeBy: none
+		sourceColumn: flotte_moyenne
+
+	column stations
+		dataType: int64
+		lineageTag: 21525255-a756-5ccb-9528-8babf258f452
+		summarizeBy: none
+		sourceColumn: stations
+
+	column interventions
+		dataType: int64
+		lineageTag: d1477cab-14ed-5045-8506-954be6f0bfc3
+		summarizeBy: none
+		sourceColumn: interventions
+
+	column disponibilite
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 11ba1553-8f4d-54a9-921d-f6b09c5d6b61
+		summarizeBy: none
+		sourceColumn: disponibilite
+
+	column reparations
+		dataType: int64
+		lineageTag: 3cc3629f-1e9e-5331-9d39-bb55a33386f5
+		summarizeBy: none
+		sourceColumn: reparations
+
+	column velos_controles
+		dataType: int64
+		lineageTag: 38a46ac9-fe9c-54b6-9b94-ac1eff3c62db
+		summarizeBy: none
+		sourceColumn: velos_controles
+
+	partition Maintenance = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Serveur, Base),
+				    Lignes = Source{[Schema = "mart", Item = "maintenance"]}[Data],
+				    Types = Table.TransformColumnTypes(Lignes, {{"mois", type date}, {"libelle", type text}, {"trajets", Int64.Type}, {"flotte_moyenne", Int64.Type}, {"stations", Int64.Type}, {"interventions", Int64.Type}, {"disponibilite", type number}, {"reparations", Int64.Type}, {"velos_controles", Int64.Type}})
+				in
+				    Types

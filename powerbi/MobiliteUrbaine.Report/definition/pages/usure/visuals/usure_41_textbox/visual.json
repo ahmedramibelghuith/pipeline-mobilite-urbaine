@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
-  "name": "usure_19_textbox",
+  "name": "usure_41_textbox",
   "position": {
     "x": 16,
     "y": 10,
-    "z": 19000,
+    "z": 41000,
     "height": 62,
     "width": 960,
-    "tabOrder": 19000
+    "tabOrder": 41000
   },
   "visual": {
     "visualType": "textbox",
@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "État des stations relevé chaque minute. Utilisation calculée sur novembre 2024 à janvier 2025",
+                    "value": "Rapports d'exploitation Citi Bike, janvier 2024 à janvier 2025. Utilisation calculée sur les trajets de novembre 2024 à janvier 2025",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",

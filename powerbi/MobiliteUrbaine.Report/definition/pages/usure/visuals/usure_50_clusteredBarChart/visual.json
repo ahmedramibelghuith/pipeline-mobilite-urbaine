@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
-  "name": "usure_25_clusteredBarChart",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "usure_50_clusteredBarChart",
   "position": {
-    "x": 24,
-    "y": 186,
-    "z": 25000,
+    "x": 648,
+    "y": 452,
+    "z": 50000,
     "height": 250,
     "width": 608,
-    "tabOrder": 25000
+    "tabOrder": 50000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -27,8 +27,7 @@
                 }
               },
               "queryRef": "Station.arrondissement",
-              "nativeQueryRef": "arrondissement",
-              "active": true
+              "nativeQueryRef": "arrondissement"
             }
           ]
         },
@@ -66,7 +65,8 @@
             },
             "direction": "Descending"
           }
-        ]
+        ],
+        "isDefaultSort": false
       }
     },
     "objects": {
@@ -241,7 +241,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Vélos hors service'"
+                  "Value": "'Vélos hors service par arrondissement'"
                 }
               }
             },
@@ -332,8 +332,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Part des vélos en station'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Légende des relevés"
                 }
               }
             },

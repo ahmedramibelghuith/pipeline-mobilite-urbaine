@@ -53,23 +53,37 @@ surtout en journée et en novembre, ce qui explique une partie de l'écart.
 
 | Indicateur | Valeur | Calcul |
 |---|---|---|
-| Vélos hors service | 11,7 % | vélos hors service / vélos en station |
-| Bornes hors service | 0,6 % | bornes hors service / bornes de la station, occupées ou non |
-| Temps station vide | 5,2 % | relevés sans aucun vélo disponible / relevés |
+| Disponibilité des stations | 93,7 % | moyenne des taux mensuels publiés, janvier 2024 à janvier 2025 |
+| Réparations par mois | 26 782 | réparations de vélos, moyenne de janvier à novembre 2024 |
+| Réparations pour 1 000 trajets | 7,0 | réparations / trajets, sur les mêmes mois |
+| Flotte contrôlée par mois | 58,7 % | vélos distincts contrôlés ou réparés / flotte moyenne |
+| Interventions par mois | 4 699 | déplacements de techniciens en station |
 | Intensité d'utilisation | 4,7 à 19,2 min | minutes de trajet par borne et par jour, selon l'arrondissement |
+| Vélos hors service | 11,7 % | vélos hors service / vélos en station, le 25 décembre 2026 |
 
-Environ 4 700 vélos étaient en station sans pouvoir être loués. Dans le Bronx, c'est un vélo
-sur quatre (25,7 %), contre 8,4 % à Manhattan. Les stations du Bronx sont aussi vides 10,5 % du temps,
-contre 3,5 % à Manhattan : un habitant y trouve moins souvent un vélo en état de marche.
+Les cinq premiers indicateurs viennent des
+[rapports d'exploitation mensuels](https://citibikenyc.com/system-data/operating-reports) de Citi Bike.
 
-Le nuage de points montre que les quartiers les moins utilisés ont le plus de vélos hors service.
-L'usage intensif n'explique donc pas ces écarts à lui seul. Des réparations moins fréquentes
-ou du vandalisme sont possibles, mais ces données ne permettent pas de trancher. Pour l'exploitant,
-la première vérification serait le délai d'intervention dans le Bronx.
+La maintenance n'a pas suivi la demande. Entre janvier et octobre 2024, les trajets sont passés
+de 1,9 à 5,1 millions par mois, pendant que les réparations baissaient de 27 307 à 24 385.
+Il y avait donc 14,5 réparations pour 1 000 trajets en janvier et 4,7 en octobre. La part de la flotte
+contrôlée dans le mois est passée de 64,9 % en juin à 50,0 % en novembre. Un exploitant peut s'en servir
+pour prévoir ses effectifs d'atelier avant l'été.
 
-Ces taux viennent de 99 relevés faits le 25 décembre 2026, sur moins de deux heures. L'utilisation,
-elle, est calculée sur les trois mois de trajets. Il faut plusieurs semaines de relevés avant
-de s'en servir pour décider.
+La disponibilité des stations a reculé de 95,3 % en février 2024 à 92,1 % en novembre, avant
+de remonter à 93,5 % en janvier 2025. Sur 2 216 stations, ces trois points de moins équivalent
+à environ 70 stations arrêtées en permanence. Les interventions sont restées stables,
+entre 4 518 et 4 917 par mois. Les rapports ne donnent pas la cause des arrêts.
+
+Les rapports de décembre 2024 et janvier 2025 indiquent exactement les mêmes réparations (21 302)
+et les mêmes vélos contrôlés (18 159) que celui de novembre. Ces valeurs semblent recopiées
+et ne sont pas utilisées.
+
+Les rapports ne détaillent pas les arrondissements. Le dernier graphique utilise donc le flux
+temps réel : dans le Bronx, un vélo en station sur quatre (25,7 %) ne pouvait pas être loué, contre
+8,4 % à Manhattan, où les bornes servent pourtant quatre fois plus. L'usage intensif n'explique donc pas
+cet écart à lui seul. Ce graphique repose sur 120 relevés d'une seule journée, deux ans après
+les trajets. Il indique où vérifier en premier, sans suffire pour décider.
 
 ## Rentabilité
 

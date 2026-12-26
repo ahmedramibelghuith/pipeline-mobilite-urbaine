@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
-  "name": "usure_24_card",
+  "name": "usure_44_card",
   "position": {
-    "x": 1022.4,
+    "x": 523.2,
     "y": 78,
-    "z": 24000,
+    "z": 44000,
     "height": 92,
     "width": 233.6,
-    "tabOrder": 24000
+    "tabOrder": 44000
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "Mesures"
                     }
                   },
-                  "Property": "Période des relevés"
+                  "Property": "Réparations pour 1 000 trajets"
                 }
               },
-              "queryRef": "Mesures.Période des relevés",
-              "nativeQueryRef": "Période des relevés"
+              "queryRef": "Mesures.Réparations pour 1 000 trajets",
+              "nativeQueryRef": "Réparations pour 1 000 trajets"
             }
           ]
         }
@@ -124,7 +124,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Période des relevés'"
+                  "Value": "'Réparations / 1 000 trajets'"
                 }
               }
             },

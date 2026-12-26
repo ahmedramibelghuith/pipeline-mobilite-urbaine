@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
-  "name": "usure_23_card",
+  "name": "usure_43_card",
   "position": {
-    "x": 772.8,
+    "x": 273.6,
     "y": 78,
-    "z": 23000,
+    "z": 43000,
     "height": 92,
     "width": 233.6,
-    "tabOrder": 23000
+    "tabOrder": 43000
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "Mesures"
                     }
                   },
-                  "Property": "Relevés"
+                  "Property": "Réparations par mois"
                 }
               },
-              "queryRef": "Mesures.Relevés",
-              "nativeQueryRef": "Relevés"
+              "queryRef": "Mesures.Réparations par mois",
+              "nativeQueryRef": "Réparations par mois"
             }
           ]
         }
@@ -124,7 +124,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Nombre de relevés'"
+                  "Value": "'Réparations par mois'"
                 }
               }
             },

@@ -178,19 +178,13 @@ def barres(ax, r, unite=""):
     ax.spines["left"].set_visible(True)
 
 
-def hors_service(ax):
-    (debut, fin, releves), = lire("""
-        SELECT min(jour), max(jour), sum(n)::int
-        FROM (SELECT jour, heure, max(nb_releves) AS n FROM mart.etat_equipements GROUP BY 1, 2) h""")
-    r = lire("""SELECT arrondissement,
-                       (100 * sum(velos_hs * nb_releves)
-                        / sum((velos_hs + velos_dispo) * nb_releves))::float
-                FROM mart.etat_equipements JOIN dwh.dim_station USING (station_id)
-                WHERE arrondissement <> 'New Jersey' GROUP BY 1 ORDER BY 2 DESC""")
-    barres(ax, r, " %")
-    periode = f"le {debut:%d/%m/%Y}" if debut == fin else f"du {debut:%d/%m/%Y} au {fin:%d/%m/%Y}"
-    titre(ax, "Usure : vélos hors service",
-          f"Part des vélos en station, {nombre(releves)} relevés {periode}")
+def reparations(ax):
+    r = lire("""SELECT libelle, reparations FROM mart.maintenance
+                WHERE reparations IS NOT NULL ORDER BY mois""")
+    ax.bar([x[0].split()[0] for x in r], [x[1] for x in r], color=BLEU, width=0.72)
+    ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: nombre(v)))
+    ax.tick_params(axis="x", labelsize=9)
+    titre(ax, "Usure : réparations de vélos par mois", f"Rapports Citi Bike, {r[0][0]} à {r[-1][0]}")
 
 
 def intensite(ax):
@@ -216,8 +210,8 @@ par_heure(fig.add_subplot(grille[0, 4:]))
 carte(fig, fig.add_subplot(grille[1:, :2]))
 meteo(fig.add_subplot(grille[1, 2:4]))
 rentabilite(fig.add_subplot(grille[1, 4:]))
-hors_service(fig.add_subplot(grille[2, 2:4]))
+reparations(fig.add_subplot(grille[2, 2:4]))
 intensite(fig.add_subplot(grille[2, 4:]))
-fig.text(0.05, 0.018, "Sources : Citi Bike System Data, flux GBFS Citi Bike, Open-Meteo. Recettes et coûts estimés "
+fig.text(0.05, 0.018, "Sources : Citi Bike System Data, rapports d'exploitation Citi Bike, Open-Meteo. Recettes et coûts estimés "
          "à partir des tarifs publics et des comptes 2024 publiés par NYC DOT.", color=GRIS, fontsize=9.5)
 fig.savefig(RACINE / "docs" / "apercu.png", metadata={"Software": None})

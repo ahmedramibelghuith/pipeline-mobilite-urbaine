@@ -74,5 +74,26 @@ SELECT e.heure, e.heure::date AS jour, s.station_id,
 FROM dwh.fact_etat_station e
 JOIN dwh.dim_station s ON s.gbfs_id = e.gbfs_id;
 
+-- Certains rapports répètent les réparations et les vélos contrôlés du mois précédent
+-- à l'unité près. Ces valeurs recopiées sont écartées.
+CREATE OR REPLACE VIEW mart.maintenance AS
+WITH r AS (
+    SELECT m.*,
+           p.mois IS NOT NULL AS recopie
+    FROM dwh.maintenance_mensuelle m
+    LEFT JOIN dwh.maintenance_mensuelle p
+           ON p.mois = m.mois - interval '1 month'
+          AND p.reparations = m.reparations
+          AND p.velos_controles = m.velos_controles
+)
+SELECT mois,
+       (ARRAY['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.',
+              'oct.','nov.','déc.'])[extract(month FROM mois)::int]
+         || to_char(mois, ' YY')                       AS libelle,
+       trajets, flotte_moyenne, stations, interventions, disponibilite,
+       CASE WHEN NOT recopie THEN reparations END      AS reparations,
+       CASE WHEN NOT recopie THEN velos_controles END  AS velos_controles
+FROM r;
+
 CREATE INDEX ON mart.station_jour (jour);
 COMMIT;

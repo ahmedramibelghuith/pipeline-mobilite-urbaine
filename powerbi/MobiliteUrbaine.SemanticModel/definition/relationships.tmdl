@@ -30,3 +30,7 @@ relationship db3e309a-325c-5971-a9f2-2afeb30a2078
 	fromColumn: StationJour.type_velo
 	toColumn: TypeVelo.type_velo
 
+relationship c0b5cb39-bec5-551c-9a47-efbff4916a47
+	fromColumn: Maintenance.mois
+	toColumn: Date.jour
+

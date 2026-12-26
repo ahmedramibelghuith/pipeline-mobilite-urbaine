@@ -1,16 +1,16 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
-  "name": "usure_27_scatterChart",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "usure_47_clusteredColumnChart",
   "position": {
-    "x": 648,
+    "x": 24,
     "y": 186,
-    "z": 27000,
-    "height": 516,
+    "z": 47000,
+    "height": 250,
     "width": 608,
-    "tabOrder": 27000
+    "tabOrder": 47000
   },
   "visual": {
-    "visualType": "scatterChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,52 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Station"
+                      "Entity": "Maintenance"
                     }
                   },
-                  "Property": "quartier"
+                  "Property": "libelle"
                 }
               },
-              "queryRef": "Station.quartier",
-              "nativeQueryRef": "quartier",
-              "active": true
-            }
-          ]
-        },
-        "Series": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Station"
-                    }
-                  },
-                  "Property": "arrondissement"
-                }
-              },
-              "queryRef": "Station.arrondissement",
-              "nativeQueryRef": "arrondissement"
-            }
-          ]
-        },
-        "X": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Mesures"
-                    }
-                  },
-                  "Property": "Minutes par borne et par jour"
-                }
-              },
-              "queryRef": "Mesures.Minutes par borne et par jour",
-              "nativeQueryRef": "Minutes par borne et par jour",
-              "active": true
+              "queryRef": "Maintenance.libelle",
+              "nativeQueryRef": "libelle"
             }
           ]
         },
@@ -79,35 +41,49 @@
                       "Entity": "Mesures"
                     }
                   },
-                  "Property": "Taux vélos hors service"
+                  "Property": "Réparations"
                 }
               },
-              "queryRef": "Mesures.Taux vélos hors service",
-              "nativeQueryRef": "Taux vélos hors service"
+              "queryRef": "Mesures.Réparations",
+              "nativeQueryRef": "Réparations"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Maintenance"
+                  }
+                },
+                "Property": "libelle"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": false
       }
     },
     "objects": {
       "categoryAxis": [
         {
           "properties": {
-            "showAxisTitle": {
+            "show": {
               "expr": {
                 "Literal": {
                   "Value": "true"
                 }
               }
             },
-            "titleColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#666666'"
-                    }
-                  }
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             },
@@ -119,13 +95,6 @@
                       "Value": "'#666666'"
                     }
                   }
-                }
-              }
-            },
-            "gridlineShow": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
                 }
               }
             }
@@ -135,28 +104,17 @@
       "valueAxis": [
         {
           "properties": {
-            "end": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "0.6D"
+                  "Value": "false"
                 }
               }
             },
             "showAxisTitle": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "titleColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#666666'"
-                    }
-                  }
+                  "Value": "false"
                 }
               }
             },
@@ -171,10 +129,17 @@
                 }
               }
             },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
             "gridlineShow": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -192,20 +157,7 @@
           }
         }
       ],
-      "bubbles": [
-        {
-          "properties": {
-            "bubbleSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "-10L"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "legend": [
+      "labels": [
         {
           "properties": {
             "show": {
@@ -215,28 +167,28 @@
                 }
               }
             },
-            "position": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Top'"
-                }
-              }
-            },
-            "showTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "labelColor": {
+            "color": {
               "solid": {
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#666666'"
+                      "Value": "'#191919'"
                     }
                   }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }
@@ -289,7 +241,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Utilisation et vélos hors service par quartier'"
+                  "Value": "'Réparations de vélos par mois'"
                 }
               }
             },
@@ -381,7 +333,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Un point par quartier'"
+                  "Value": "'Décembre 2024 et janvier 2025 sont écartés : les rapports y répètent les chiffres de novembre'"
                 }
               }
             },

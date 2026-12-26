@@ -78,6 +78,36 @@ AVERAGEX ( VALUES ( Usage[heure] ), CALCULATE ( AVERAGE ( Meteo[temperature_c] )
 
 // ---------- Usure des équipements ----------
 
+Réparations =
+SUM ( Maintenance[reparations] )
+
+Réparations par mois =
+AVERAGE ( Maintenance[reparations] )
+
+Disponibilité des stations =
+AVERAGE ( Maintenance[disponibilite] )
+
+Interventions par mois =
+AVERAGE ( Maintenance[interventions] )
+
+Flotte moyenne =
+AVERAGE ( Maintenance[flotte_moyenne] )
+
+Part de la flotte contrôlée =
+// moyenne mensuelle, sans les mois dont le rapport est recopié
+AVERAGEX (
+    FILTER ( Maintenance, NOT ISBLANK ( Maintenance[velos_controles] ) ),
+    DIVIDE ( Maintenance[velos_controles], Maintenance[flotte_moyenne] )
+)
+
+Réparations pour 1 000 trajets =
+VAR Mois = FILTER ( Maintenance, NOT ISBLANK ( Maintenance[reparations] ) )
+RETURN
+    1000 * DIVIDE ( SUMX ( Mois, Maintenance[reparations] ), SUMX ( Mois, Maintenance[trajets] ) )
+
+Légende des relevés =
+"Part des vélos en station, " & FORMAT ( [Relevés], "0" ) & " relevés (" & [Période des relevés] & ")"
+
 Relevés =
 SUMX ( VALUES ( Equipements[heure] ), CALCULATE ( MAX ( Equipements[nb_releves] ) ) )
 

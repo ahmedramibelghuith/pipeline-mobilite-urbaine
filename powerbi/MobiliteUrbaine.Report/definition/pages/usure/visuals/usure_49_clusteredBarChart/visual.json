@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
-  "name": "usure_26_clusteredBarChart",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "usure_49_clusteredBarChart",
   "position": {
     "x": 24,
     "y": 452,
-    "z": 26000,
+    "z": 49000,
     "height": 250,
     "width": 608,
-    "tabOrder": 26000
+    "tabOrder": 49000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -27,8 +27,7 @@
                 }
               },
               "queryRef": "Station.arrondissement",
-              "nativeQueryRef": "arrondissement",
-              "active": true
+              "nativeQueryRef": "arrondissement"
             }
           ]
         },
@@ -66,7 +65,8 @@
             },
             "direction": "Descending"
           }
-        ]
+        ],
+        "isDefaultSort": false
       }
     },
     "objects": {

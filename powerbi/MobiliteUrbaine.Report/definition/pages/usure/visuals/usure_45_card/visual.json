@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
-  "name": "usure_20_card",
+  "name": "usure_45_card",
   "position": {
-    "x": 24,
+    "x": 772.8,
     "y": 78,
-    "z": 20000,
+    "z": 45000,
     "height": 92,
     "width": 233.6,
-    "tabOrder": 20000
+    "tabOrder": 45000
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "Mesures"
                     }
                   },
-                  "Property": "Taux vélos hors service"
+                  "Property": "Part de la flotte contrôlée"
                 }
               },
-              "queryRef": "Mesures.Taux vélos hors service",
-              "nativeQueryRef": "Taux vélos hors service"
+              "queryRef": "Mesures.Part de la flotte contrôlée",
+              "nativeQueryRef": "Part de la flotte contrôlée"
             }
           ]
         }
@@ -124,7 +124,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Vélos hors service'"
+                  "Value": "'Flotte contrôlée par mois'"
                 }
               }
             },

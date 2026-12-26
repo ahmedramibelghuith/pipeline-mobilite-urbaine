@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
-  "name": "usure_22_card",
+  "name": "usure_46_card",
   "position": {
-    "x": 523.2,
+    "x": 1022.4,
     "y": 78,
-    "z": 22000,
+    "z": 46000,
     "height": 92,
     "width": 233.6,
-    "tabOrder": 22000
+    "tabOrder": 46000
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "Mesures"
                     }
                   },
-                  "Property": "Temps station vide"
+                  "Property": "Interventions par mois"
                 }
               },
-              "queryRef": "Mesures.Temps station vide",
-              "nativeQueryRef": "Temps station vide"
+              "queryRef": "Mesures.Interventions par mois",
+              "nativeQueryRef": "Interventions par mois"
             }
           ]
         }
@@ -124,7 +124,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Temps station vide'"
+                  "Value": "'Interventions par mois'"
                 }
               }
             },

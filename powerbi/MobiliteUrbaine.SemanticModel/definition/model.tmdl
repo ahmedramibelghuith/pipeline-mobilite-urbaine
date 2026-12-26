@@ -8,7 +8,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["Date","Station","Meteo","Usage","StationJour","Equipements","TypeVelo","Mesures","Serveur","Base"]
+annotation PBI_QueryOrder = ["Date","Station","Meteo","Usage","StationJour","Equipements","Maintenance","TypeVelo","Mesures","Serveur","Base"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
@@ -18,6 +18,7 @@ ref table Meteo
 ref table Usage
 ref table StationJour
 ref table Equipements
+ref table Maintenance
 ref table TypeVelo
 ref table Mesures
 
